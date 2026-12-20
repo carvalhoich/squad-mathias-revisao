@@ -1,0 +1,10 @@
+{
+  "name": "Sessão Mãos Livres · Baralho do Toque",
+  "short_name": "Mãos Livres",
+  "description": "Mini-App oficial do Plano Completo do Baralho do Toque (Casa Calma · por Clara Mendes) com 100 cartas e 16 roteiros guiados sem tocar no celular.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F5EFE6",
+  "theme_color": "#1D463B",
+  "lang": "pt-BR"
+}

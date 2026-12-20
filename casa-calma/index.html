@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>Central de Revisão · Baralho do Toque · Casa Calma</title>
+<style>
+  :root {
+    --bg: #F4EFE6;
+    --surface: #FFFDF9;
+    --soft: #ECE4D6;
+    --forest: #1A3E34;
+    --forest-2: #245245;
+    --terracotta: #C87D55;
+    --terracotta-dark: #A85932;
+    --ink: #26201C;
+    --muted: #6A5D53;
+    --ok-bg: #E3F4EA;
+    --ok-ink: #146339;
+    --fix-bg: #FDECE4;
+    --fix-ink: #A3421B;
+    --pend-bg: #F1ECE4;
+    --pend-ink: #6A5D53;
+    --border: rgba(38,32,28,0.11);
+    --shadow: 0 10px 26px rgba(26,62,52,0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.48; padding-bottom: 92px;
+  }
+
+  header {
+    background: linear-gradient(145deg, #16362D 0%, #235244 100%);
+    color: #F5EFE6; padding: 18px 16px 22px;
+  }
+  .h-wrap { max-width: 820px; margin: 0 auto; }
+  .h-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .h-crumb {
+    color: #E5D4BE; text-decoration: none; font-size: 12px; font-weight: 700;
+    background: rgba(255,255,255,0.1); padding: 5px 10px; border-radius: 999px;
+  }
+  .h-tag {
+    font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+    background: rgba(200,125,85,0.28); color: #F9D8C3; padding: 4px 10px; border-radius: 999px;
+  }
+  header h1 {
+    margin: 0 0 4px; font-family: Georgia, serif; font-size: clamp(22px, 5vw, 30px); line-height: 1.15;
+  }
+  header p { margin: 0; font-size: 13.5px; opacity: .9; }
+
+  .scorebar {
+    max-width: 820px; margin: -14px auto 14px; padding: 0 14px;
+  }
+  .score-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+    padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .score-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center;
+  }
+  .sc-num { font-size: 20px; font-weight: 800; color: var(--forest); line-height: 1.1; }
+  .sc-num.ok { color: var(--ok-ink); }
+  .sc-num.fix { color: var(--fix-ink); }
+  .sc-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .prog-track {
+    height: 7px; border-radius: 999px; background: var(--soft); margin-top: 12px; overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%; background: linear-gradient(90deg, #1F7A52, #C87D55); width: 0%; transition: width .25s;
+  }
+
+  .quick-links {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;
+  }
+  .q-pill {
+    font-size: 12px; font-weight: 700; text-decoration: none; color: var(--forest);
+    background: var(--soft); padding: 6px 10px; border-radius: 10px;
+  }
+
+  .tabs {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(244,239,230,0.95); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 14px;
+  }
+  .tabs-inner {
+    max-width: 820px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  }
+  .tab-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    border-radius: 12px; padding: 9px 6px; font-size: 12px; font-weight: 800;
+    cursor: pointer; text-align: center; transition: all .15s;
+  }
+  .tab-btn.active {
+    background: var(--forest); color: #FFFDF9; border-color: var(--forest);
+  }
+  .tab-btn span { display: block; font-size: 10.5px; font-weight: 600; opacity: .82; }
+
+  main { max-width: 820px; margin: 14px auto 0; padding: 0 14px; }
+  .group-title {
+    font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--terracotta-dark); margin: 18px 2px 8px;
+  }
+
+  .card {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px;
+    padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow);
+  }
+  .card.st-aprovado { border-color: rgba(20,99,57,0.35); }
+  .card.st-ajustar { border-color: rgba(163,66,27,0.45); background: #FFFBF8; }
+
+  .c-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+  .c-title { font-family: Georgia, serif; font-size: 17px; font-weight: 700; color: var(--forest); margin: 0; }
+  .c-badge {
+    font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .b-ok { background: var(--ok-bg); color: var(--ok-ink); }
+  .b-fix { background: var(--fix-bg); color: var(--fix-ink); }
+  .b-pend { background: var(--pend-bg); color: var(--pend-ink); }
+  .c-sub { font-size: 12px; font-weight: 700; color: var(--terracotta-dark); margin-bottom: 6px; }
+  .c-desc { font-size: 13.5px; color: var(--ink); margin: 0 0 8px; }
+  .c-check {
+    font-size: 12px; color: var(--muted); background: var(--soft);
+    border-radius: 10px; padding: 8px 10px; margin-bottom: 10px;
+  }
+
+  .btn-primary {
+    display: block; width: 100%; text-align: center; text-decoration: none;
+    background: var(--forest); color: #FFFDF9; border-radius: 12px;
+    padding: 12px 14px; font-size: 14px; font-weight: 800; margin-bottom: 10px;
+    border: none; cursor: pointer;
+  }
+  .btn-primary.accent { background: #1B8755; }
+
+  .links-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 7px; margin-bottom: 10px;
+  }
+  .ext-link {
+    display: block; text-decoration: none; color: var(--forest); background: var(--soft);
+    border-radius: 10px; padding: 9px 10px; font-size: 12.5px; font-weight: 700;
+    border: 1px solid rgba(26,62,52,0.1);
+  }
+
+  /* Audio player estilo WhatsApp */
+  .wa-box {
+    background: #E9F6EE; border: 1px solid rgba(27,135,85,0.22);
+    border-radius: 14px; padding: 10px 12px; margin-bottom: 10px;
+  }
+  .wa-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .wa-label { font-size: 12px; font-weight: 800; color: #14532D; }
+  .speed-btn {
+    border: none; background: #1B8755; color: #fff; border-radius: 999px;
+    padding: 3px 9px; font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+  audio { width: 100%; height: 38px; }
+  details { margin-bottom: 10px; }
+  summary {
+    cursor: pointer; font-size: 12.5px; font-weight: 700; color: var(--forest);
+    padding: 6px 0;
+  }
+  .script-text {
+    font-size: 13px; color: var(--ink); background: var(--soft);
+    border-radius: 12px; padding: 12px; white-space: pre-line; margin-top: 6px;
+  }
+
+  .verdict-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .v-btn {
+    border: 1.5px solid var(--border); background: #fff; color: var(--ink);
+    border-radius: 11px; padding: 9px 10px; font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .v-btn.ok.active { background: var(--ok-bg); color: var(--ok-ink); border-color: #1B8755; }
+  .v-btn.fix.active { background: var(--fix-bg); color: var(--fix-ink); border-color: #C87D55; }
+
+  .note-wrap { margin-top: 8px; }
+  .note-wrap textarea {
+    width: 100%; min-height: 62px; resize: vertical;
+    border-radius: 11px; border: 1px solid var(--border); background: #fff;
+    padding: 9px 11px; font: inherit; font-size: 13px; color: var(--ink);
+  }
+
+  .report-box {
+    width: 100%; min-height: 240px; border-radius: 14px; border: 1px solid var(--border);
+    background: #1C2622; color: #EBF5EE; padding: 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.5;
+  }
+  .next-list { margin: 0; padding-left: 18px; font-size: 13.5px; }
+  .next-list li { margin-bottom: 7px; }
+
+  .sticky-cta {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    background: rgba(255,253,249,0.96); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border); padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  }
+  .sticky-inner {
+    max-width: 820px; margin: 0 auto; display: flex; gap: 8px; align-items: center;
+  }
+  .copy-btn {
+    flex: 1; border: none; border-radius: 13px; padding: 13px 16px;
+    background: #1B8755; color: #fff; font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .copy-btn.copied { background: #14532D; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-wrap">
+    <div class="h-top">
+      <a class="h-crumb" href="../index.html">← Todas as Ofertas</a>
+      <span class="h-tag">Revisão do Chefe · Mobile</span>
+    </div>
+    <h1>Baralho do Toque · Casa Calma</h1>
+    <p>Teste cada site, ouça os áudios, confira os PDFs e marque <strong>Aprovado</strong> ou <strong>Ajustar</strong>. Suas anotações ficam salvas neste celular.</p>
+  </div>
+</header>
+
+<section class="scorebar">
+  <div class="score-card">
+    <div class="score-grid">
+      <div><div class="sc-num" id="sc-total">0</div><div class="sc-lbl">Total</div></div>
+      <div><div class="sc-num ok" id="sc-ok">0</div><div class="sc-lbl">Aprovados</div></div>
+      <div><div class="sc-num fix" id="sc-fix">0</div><div class="sc-lbl">Ajustar</div></div>
+      <div><div class="sc-num" id="sc-pend">0</div><div class="sc-lbl">Pendentes</div></div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    <div class="quick-links">
+      <a class="q-pill" href="https://drive.google.com/drive/folders/1-yavkaUq8H2OU-ba2YsEzK4VZFOFbAB_" target="_blank">📁 Drive da Oferta</a>
+      <a class="q-pill" href="https://drive.google.com/drive/folders/1fqWTVD_BCl1mroncPqTlz9aQeyfh5-a2" target="_blank">📦 04_Entregavel_e_Backend</a>
+      <a class="q-pill" href="https://app.notion.com/p/43a55079153e814fba7de635c0b36dbf?pvs=204" target="_blank">🗂️ Card no Notion</a>
+    </div>
+  </div>
+</section>
+
+<nav class="tabs" aria-label="Seções da revisão">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="sites">🌐 Sites<span>8 ao vivo</span></button>
+    <button class="tab-btn" data-tab="vozes">🎙️ Vozes<span>3 áudios</span></button>
+    <button class="tab-btn" data-tab="entregaveis">📦 PDFs<span>6 pacotes</span></button>
+    <button class="tab-btn" data-tab="parecer">📋 Parecer<span>Exportar</span></button>
+  </div>
+</nav>
+
+<main id="content"></main>
+
+<div class="sticky-cta">
+  <div class="sticky-inner">
+    <button class="copy-btn" id="sticky-copy">📋 Copiar Parecer de Revisão pro Mathias</button>
+  </div>
+</div>
+
+<script>
+const ITEMS = [{"id": "lp-v3", "tab": "sites", "group": "Landing Pages (Front)", "title": "Landing Page V3 · Sem UGC", "badge": "R$ 12,90 / R$ 27,00", "desc": "Versão limpa Padrão-Ouro com 14 artes v2 Codex, dobra principal, carrossel de cartas, 2 planos e FAQ.", "checklist": "Conferir leitura no celular, ordem das seções, preços dos 2 planos e nitidez das 14 artes.", "url": "./lp-v3/index.html", "cta": "Abrir LP V3 ao vivo ↗", "defaultStatus": "pendente"}, {"id": "lp-v4", "tab": "sites", "group": "Landing Pages (Front)", "title": "Landing Page V4 · Com UGC", "badge": "Variação c/ UGC", "desc": "Mesma estrutura Padrão-Ouro da V3 incluindo o bloco de prova/UGC para teste comparativo.", "checklist": "Comparar V3 vs V4 no celular e escolher qual vai pro ar no teste inicial.", "url": "./lp-v4/index.html", "cta": "Abrir LP V4 ao vivo ↗", "defaultStatus": "pendente"}, {"id": "area-membros", "tab": "sites", "group": "Entrega & Retenção", "title": "Área de Membros Externa (R-PAG-09)", "badge": "4 Botões + Cadeado", "desc": "Página externa com os 4 botões principais e o player 'Vídeo Aulas' com cadeado no meio (fiel à Aula 3). Todos os links estão clicáveis nesta prévia.", "checklist": "Testar clique no cadeado de Vídeo Aulas (abre U1), Mini-App e cards de U2/U3.", "url": "./area-membros/index.html", "cta": "Testar Área de Membros ↗", "defaultStatus": "pendente"}, {"id": "mini-app", "tab": "sites", "group": "Web Apps Interativos", "title": "Mini-App · Sessão Mãos Livres", "badge": "Plano Completo · R$ 27", "desc": "App mobile-first com as 100 cartas + 16 roteiros encadeados, cronômetro automático, sino suave e modo quarto escuro.", "checklist": "Iniciar um roteiro, testar o cronômetro, o sino e alternar o modo quarto escuro.", "url": "./mini-app/index.html", "cta": "Testar Mini-App ao vivo ↗", "defaultStatus": "pendente"}, {"id": "app-clara-ia", "tab": "sites", "group": "Web Apps Interativos", "title": "App Completo Casa Calma + Clara IA", "badge": "Upsell 3 · R$ 57", "desc": "Biblioteca unificada (275 cartas & protocolos), Assistente Clara IA offline, Mãos Livres Pro, Respiração 4-7-8/4-4-4-4 e Calculadora de Diluição.", "checklist": "Fazer uma pergunta na aba Clara IA, testar respiração guiada e calculadora de diluição.", "url": "./app-clara-ia/index.html", "cta": "Testar App + Clara IA ↗", "defaultStatus": "pendente"}, {"id": "pag-u1", "tab": "sites", "group": "Páginas de Upsell (Player WhatsApp)", "title": "Página Upsell 1 · 50 Vídeo Aulas", "badge": "U1 · R$ 27,00", "desc": "Página pós-compra com player estilo áudio de WhatsApp tocando o MP3 da Clara + oferta 1-click em prévia.", "checklist": "Dar play no áudio estilo WhatsApp na página, testar o botão de recusa (leva pra U2).", "url": "./upsells/upsell-01-video-aulas.html", "cta": "Testar Página U1 ↗", "defaultStatus": "pendente"}, {"id": "pag-u2", "tab": "sites", "group": "Páginas de Upsell (Player WhatsApp)", "title": "Página Upsell 2 · Super Pack 175", "badge": "U2 · R$ 37,00", "desc": "Página pós-compra com áudio WhatsApp da Clara apresentando os 7 cadernos avançados (175 protocolos).", "checklist": "Conferir player de áudio, copy da tela, capa 1:1 e botão de recusa (leva pra U3).", "url": "./upsells/upsell-02-super-pack.html", "cta": "Testar Página U2 ↗", "defaultStatus": "pendente"}, {"id": "pag-u3", "tab": "sites", "group": "Páginas de Upsell (Player WhatsApp)", "title": "Página Upsell 3 · App + Clara IA", "badge": "U3 · R$ 57,00", "desc": "Última tela do funil pós-compra com áudio da Clara explicando o aplicativo vitalício sem mensalidade.", "checklist": "Conferir player, oferta única sem mensalidade e fluxo de saída para a Área de Membros.", "url": "./upsells/upsell-03-app-completo.html", "cta": "Testar Página U3 ↗", "defaultStatus": "pendente"}, {"id": "voz-u1", "tab": "vozes", "group": "MiniMax speech-2.8-hd · Estilo WhatsApp", "title": "Áudio U1 · 50 Vídeo Aulas (2:40)", "badge": "Clara Mendes · R$ 27", "desc": "Tom humano, íntimo e espontâneo quebrando o medo de errar pressão/velocidade na primeira noite.", "audio": "./upsells/audio/u1-video-aulas-clara-whatsapp.mp3", "script": "Oi! Tudo bem? Aqui é a Clara, da Casa Calma. Primeiro, deixa eu te dar os parabéns pelo seu Baralho do Toque, viu? Fiquei muito feliz de ver você entrando. O seu acesso já tá indo pro seu WhatsApp daqui a uns minutinhos, tá? Mas olha... antes de você fechar essa página, eu quis parar um minutinho e te mandar esse áudio aqui, quase como se a gente tivesse conversando mesmo, sabe? Porque tem uma coisa muito real que acontece com quase todo mundo que começa com o baralho... e eu prefiro já te contar agora. Na hora que você abre as cartas, é super gostoso, tudo faz sentido. Só que aí chega a noite... você baixa a luz do quarto, passa um pouquinho de creme na mão, e na hora de encostar no ombro ou nas costas da pessoa, bate aquela dúvida boba que trava a gente: \"Será que eu tô passando a mão rápido demais? Será que essa pressão tá leve demais ou tá forte? Como é que eu apoio o antebraço sem cansar o meu polegar?\" Eu recebo essa mensagem quase todo dia. E faz todo sentido, né? Porque uma coisa é ler o passo a passo... outra bem diferente é ver a mão deslizando no ritmo certo, bem de pertinho, sem pressa. Foi exatamente por isso que eu separei e organizei o pacote de Vídeo Aulas Práticas da Casa Calma. São cinquenta aulas curtinhas, bem diretas ao ponto, filmadas bem de perto só nas mãos e nos movimentos, sem enrolação nenhuma. Eu organizei tudo em sete módulos seguindo a mesma lógica do seu baralho: preparo com creme e óleo, pescoço e ombros, costas e lombar, braços e mãos, pernas e pés, cabeça e couro cabeludo, até os rituais completos de spa em casa. A ideia é bem simples: você apoia o celular no cantinho da cama, dá o play num vídeo de um ou dois minutinhos, vê a cadência exata da mão... e só vai repetindo junto. É outro nível de segurança. Em cinco minutos você já sente a pessoa soltando o ar e relaxando de verdade, sem aquele medo de estar fazendo errado. Olha, lá dentro da área de membros esse acesso às cinquenta vídeo aulas fica por sessenta e sete reais. Mas como você acabou de chegar e eu quero muito que a sua primeira noite com o baralho já seja incrível, eu liberei aqui nessa tela uma condição especial de boas-vindas por apenas vinte e sete reais, pagamento único, com acesso vitalício. Sem pressão nenhuma, tá? Se você sentir que ver cada movimento na prática vai te dar mais tranquilidade hoje mesmo, é só tocar no botão verde aqui embaixo que as vídeo aulas já entram junto com o seu acesso. Se preferir seguir só com as cartas por enquanto, tá tudo certo também — aproveita muito o seu baralho hoje à noite, e a gente se vê lá dentro!", "driveUrl": "https://drive.google.com/file/d/1-wmkvvTMKV4tm22IQ9xePfXDL0Z0KfGS/view", "defaultStatus": "pendente"}, {"id": "voz-u2", "tab": "vozes", "group": "MiniMax speech-2.8-hd · Estilo WhatsApp", "title": "Áudio U2 · Super Pack 175 (2:30)", "badge": "Clara Mendes · R$ 37", "desc": "Fala próxima sobre transformar a massagem em ritual do casal com os 7 cadernos ilustrados avançados.", "audio": "./upsells/audio/u2-super-pack-175-clara-whatsapp.mp3", "script": "Oi, sou eu de novo, a Clara! Prometo que esse áudio aqui é bem rapidinho, tá? É que antes de você ir lá pro seu WhatsApp abrir o material, eu lembrei de uma coisa que acontece com quase todo casal que pega o jeito do Baralho do Toque... e eu ia ficar com peso na consciência se não te mostrasse isso enquanto ainda tá com valor de entrada. Sabe o que acontece na primeira semana? Você faz uma massagem gostosa num domingo à noite, ou numa sexta depois de um dia puxado... a outra pessoa relaxa tanto que começa a pedir de novo. Vira aquele momento gostoso de vocês, longe do celular, sem gastar fortuna em spa. Só que aí, lá pela terceira ou quarta semana, vem a vontade de surpreender. Você começa a pensar: \"Poxa, hoje a pessoa trabalhou o dia inteiro em pé... ou ficou oito horas travada na frente do computador... ou tá com a cabeça a mil sem conseguir desligar. Que ritual diferente eu podia fazer hoje pra parecer realmente uma noite de spa?\" Foi pensando nesse próximo passo que eu montei o Super Pack Casa Calma: são cento e setenta e cinco protocolos e rituais avançados — mais de três vezes o volume do baralho essencial — divididos em sete cadernos ilustrados que não existem no material básico. Deixa eu te contar por cima o que tem lá dentro, porque eu sou suspeita, eu amo esse pacote: tem os rituais com toalha morna e compressas seguras em casa, explicando direitinho o teste de temperatura; tem acupressão suave nos pontos de alívio das mãos, dos pés e da cabeça; tem protocolos prontos pra cada tipo de dia cansativo, como home office, quem trabalha em pé ou volta de viagem; tem sequências longas de casal de trinta a quarenta e cinco minutos, automassagem completa da cabeça aos pés pra quando você quiser cuidar de si mesmo, além de guias seguros de óleos carreadores, diluição suave e respirações guiadas que desaceleram o corpo inteiro. Fora dessa página de entrada, esse Super Pack completo custa noventa e sete reais. Mas só agora, pra quem acabou de garantir o Baralho do Toque, eu deixei liberado por trinta e sete reais, pagamento único e acesso pra sempre. Pensa com carinho: se você já imagina transformar isso num hábito gostoso em casa, vale muito a pena já deixar esses cento e setenta e cinco protocolos guardados no seu acesso hoje. É só tocar no botão aqui embaixo pra incluir agora mesmo. Se preferir deixar pra depois, fica super à vontade — um abraço e aproveita seu momento de calma!", "driveUrl": "https://drive.google.com/file/d/1f7CjYnZoUhZZ2tiBkrEjczxQNILQrN9h/view", "defaultStatus": "pendente"}, {"id": "voz-u3", "tab": "vozes", "group": "MiniMax speech-2.8-hd · Estilo WhatsApp", "title": "Áudio U3 · App + Clara IA (2:37)", "badge": "Clara Mendes · R$ 57", "desc": "Recado final acolhedor: chega de dar zoom em PDF no escuro com mão de creme — app guiado vitalício.", "audio": "./upsells/audio/u3-app-completo-ia-clara-whatsapp.mp3", "script": "Ei... último recadinho meu, eu prometo! Mas esse aqui é o projeto que eu mais tenho carinho na Casa Calma, e eu queria te explicar com calma, bem de perto, por que a gente criou isso. Imagina a cena real hoje à noite: você já tá cansado do dia, o quarto tá com aquela luz gostosa, você já passou o creme nas mãos... e aí, honestamente, ninguém merece ficar desbloqueando o celular toda hora, dando zoom em PDF, tentando lembrar qual movimento vem depois ou contando segundo de cabeça, né? E pior: às vezes bem na hora bate uma dúvida específica. \"Clara, eu só tenho doze minutos hoje, a pessoa tá com a lombar sensível e a gente tá no sofá, não na cama... qual sequência eu faço agora? Posso usar óleo de amêndoa? Qual pressão é mais segura?\" Foi pra tirar todo esse trabalho da sua cabeça que a gente construiu o Aplicativo Completo Casa Calma com a Clara IA lá dentro. Ele abre direto no seu celular, com cara de aplicativo mesmo, e reúne toda a biblioteca da Casa Calma num lugar só, super organizado. Funciona assim: você escolhe em três toques quanto tempo você tem — cinco, dez, quinze ou trinta minutos — escolhe a região que tá pedindo descanso e se vai fazer a dois ou sozinho. Na hora, o aplicativo monta a sessão ideal e entra no modo Mãos Livres: a tela fica limpa, suave pro olho no escuro, e um cronômetro silencioso com aviso gentil vai te guiando etapa por etapa, sem você precisar encostar no telefone com a mão de creme. E junto disso vem a Clara IA, a nossa assistente inteligente treinada em todo o método e nos cuidados de segurança da Casa Calma. Você digita o cenário do dia ou a dúvida que pintou na hora, e ela monta combinações novas personalizadas e te orienta em segundos sobre postura, preparo e segurança. Um aplicativo com assistente inteligente assim normalmente seria cobrado por assinatura todo mês. Mas como você tá chegando agora na Casa Calma, eu quis abrir uma condição única de boas-vindas: acesso completo e vitalício ao Aplicativo Casa Calma mais a Clara IA por cinquenta e sete reais, uma única vez, sem mensalidade nunca. É a última oportunidade antes de abrir sua área de acesso. Se você quer ter o seu spa particular guiado na palma da mão, sem ficar caçando página de PDF no escuro, toca no botão verde aqui embaixo que eu já destravo o aplicativo no seu perfil agora mesmo. Muito obrigada pela confiança, viu? Aproveita muito o seu descanso hoje!", "driveUrl": "https://drive.google.com/file/d/1FXT6mfJUPB8t1UsYCVUXhDOVB_vHR3rB/view", "defaultStatus": "pendente"}, {"id": "ent-baralho", "tab": "entregaveis", "group": "Front Principal (Já produzido)", "title": "Baralho do Toque · 100 Cartas (7 PDFs)", "badge": "Essencial 50 + Completo 100", "desc": "Entregável principal ilustrado em 100 cartas + 16 roteiros + versões Mobile, A4 (300 ppi) e Guia.", "links": [{"label": "📱 Completo Mobile (100 cartas)", "url": "https://drive.google.com/file/d/1DcrN6B8GxdXq2mz-lwPbFjeOA8f5PoKc/view"}, {"label": "🖨️ Completo A4 Imprimível", "url": "https://drive.google.com/file/d/1y2ZRlyhJgFDJeMyUb67Q303DG2PllMYU/view"}, {"label": "📖 Completo Guia", "url": "https://drive.google.com/file/d/177AU0jnC88R0YsqVyK_FALkGYpFAQnfh/view"}, {"label": "📱 Essencial Mobile (50 cartas)", "url": "https://drive.google.com/file/d/1F5_7ZLhaIJBO55920fNLJPYDVwB_7n7F/view"}, {"label": "🔎 PDF de Prova (amostra rápida)", "url": "https://drive.google.com/file/d/12dCdtizk9Eq01jdVamACsvMJkOKO1Rxf/view"}, {"label": "📁 Pasta Completa no Drive", "url": "https://drive.google.com/drive/folders/19Z_9MusfHUBPSQ4UIEA2irj9DIXq_ihE"}], "defaultStatus": "aprovado"}, {"id": "ent-bonus", "tab": "entregaveis", "group": "Plano Completo · R$ 27", "title": "3 Bônus Exclusivos (V3.1 Editorial Botânico)", "badge": "Aprovado 20/12", "desc": "Os 3 PDFs redesenhados em V3.1 Editorial Botânico: 12 Automassagens (14 pág.), Casal 15 min (7 pág.) e Óleos & Creme (6 pág.).", "links": [{"label": "📄 Bônus 1 · 12 Automassagens (14 pág.)", "url": "https://drive.google.com/file/d/1s9eUE32nwtQVpTvz-ke0O13zfm9uAgj_/view"}, {"label": "📄 Bônus 2 · Protocolo Casal 15 min (7 pág.)", "url": "https://drive.google.com/file/d/1gNmNrBHs8Kqyh86wHz-lnDRwOpTw6vxe/view"}, {"label": "📄 Bônus 3 · Óleos & Creme Morno (6 pág.)", "url": "https://drive.google.com/file/d/1BoD-qpVjCSF88pPmLbAUqi2LrOdM6O-0/view"}, {"label": "📁 Pasta dos 3 Bônus no Drive", "url": "https://drive.google.com/drive/folders/1cb_auTZAU9WLd1c_040Ee_tyqIrVpDhd"}], "defaultStatus": "aprovado"}, {"id": "ent-obs", "tab": "entregaveis", "group": "Checkout · 4 Order Bumps (R$ 9,90 cada)", "title": "4 Order Bumps (V3.1) + Copy das Caixinhas", "badge": "PDFs OK · Revisar Copy", "desc": "Os 4 PDFs V3.1 aprovados + 16 cards WhatsApp + arquivo com as copies das 4 caixinhas para o checkout Wiapy.", "links": [{"label": "✋ OB1 · Manual Anti-Polegares (7 pág.)", "url": "https://drive.google.com/file/d/1ADR29zb06AQBW7fDeX3pl-x--t84I7Aw/view"}, {"label": "🌙 OB2 · Pés & Pré-Sono 10 min (6 pág.)", "url": "https://drive.google.com/file/d/1V1953eYDfdtQ_t7exEfLsI8DmW3AvtBb/view"}, {"label": "💌 OB3 · 16 Vales Massagem A4 (3 pág.)", "url": "https://drive.google.com/file/d/1g1NRr3QJhR_jdr6omFd-VLAPwS6EM-Sm/view"}, {"label": "🕯️ OB4 · Kit Clima de Spa (6 pág., 13 links)", "url": "https://drive.google.com/file/d/1SEbyXPmKWqAxfn6FVYhT6pu3kWaMQiMQ/view"}, {"label": "✍️ Copy das Caixinhas Wiapy (revisar)", "url": "https://docs.google.com/document/d/1fDHUKYix9UVgSTuM4IDWGp6tJfxf_-6E/edit"}, {"label": "📁 Pasta dos 4 Order Bumps", "url": "https://drive.google.com/drive/folders/1Ar-HC0W68A_tMx0hhbfh_fW0rVt0VpaG"}], "defaultStatus": "aprovado"}, {"id": "ent-u1", "tab": "entregaveis", "group": "Upsell 1 · R$ 27,00", "title": "Acervo 50 Vídeo Aulas Sem Rosto (7 Módulos)", "badge": "50/50 MP4 · 2,46 GB", "desc": "50 MP4s tutoriais validados sem rosto baixados via AIsa e organizados em 7 pastas prontas para produção autoral final.", "links": [{"label": "📁 Pasta Raiz dos 7 Módulos (50 MP4)", "url": "https://drive.google.com/drive/folders/1FTY89bhnjor6yW7BSvclUseahNF1WNqb"}, {"label": "📊 Planilha CSV (50 links diretos)", "url": "https://drive.google.com/file/d/1ukRXlLjWTSw_aKHwe9jVcj9RayyI0L64/view"}], "defaultStatus": "pendente"}, {"id": "ent-u2", "tab": "entregaveis", "group": "Upsell 2 · R$ 37,00", "title": "Super Pack 175 Protocolos & Rituais (PDF 44 pág.)", "badge": "PDF V3.1 · 16,5 MB", "desc": "7 cadernos avançados inéditos (calor seguro, acupressão, rotinas reais, casal 45 min, solo, aromas, respiração) + pesquisa clínica verificada.", "links": [{"label": "📖 Abrir PDF Super Pack 175 (44 pág.)", "url": "https://drive.google.com/file/d/1dBV8z19ub0ppF-cvUuXT4Sd7JT4WQXEh/view"}, {"label": "🖼️ Capa 1:1 Super Pack 175", "url": "https://drive.google.com/file/d/16PR3RiDK0giRfvcQtflG50SUedVC8QMo/view"}, {"label": "🔬 Dossiê Clínico de Fontes (U2/U3)", "url": "https://drive.google.com/file/d/1MeSaRxglBngHZMj4oVeHFEpsWaFBMHvC/view"}, {"label": "📁 Pasta Upsell 2 no Drive", "url": "https://drive.google.com/drive/folders/10r48Vg2TBG6Kf2zjaIxVOt_bbZnPV-FB"}], "defaultStatus": "pendente"}, {"id": "ent-u3-docs", "tab": "entregaveis", "group": "Upsell 3 · R$ 57,00", "title": "App Completo + Clara IA · Capa & Guia PWA", "badge": "Pacote Drive U3", "desc": "Capa 1:1 para checkout/área de membros, Guia de Instalação PWA (iPhone/Android) e ZIP standalone do aplicativo.", "links": [{"label": "🖼️ Capa 1:1 App + Clara IA", "url": "https://drive.google.com/file/d/1Kg-f3A4nSRibv8P-ykXFYBH2cC9Y4ve9/view"}, {"label": "📱 Guia de Instalação PWA", "url": "https://drive.google.com/file/d/11b3EtT3jV6xXdmv3vXbKk3KL3kfCSuY5/view"}, {"label": "📁 Pasta Upsell 3 no Drive", "url": "https://drive.google.com/drive/folders/1uC_JejpsTCraiFkMBwmoXNn1Ktj5SMIJ"}], "defaultStatus": "pendente"}];
+const STORAGE_KEY = "ltw_revisao_casa_calma_v1";
+let currentTab = "sites";
+
+function loadState() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    const out = {};
+    ITEMS.forEach(it => {
+      out[it.id] = raw[it.id] || { status: it.defaultStatus || "pendente", note: "" };
+    });
+    return out;
+  } catch (_) {
+    const out = {};
+    ITEMS.forEach(it => { out[it.id] = { status: it.defaultStatus || "pendente", note: "" }; });
+    return out;
+  }
+}
+
+function saveState(st) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (_) {}
+}
+
+function updateScore() {
+  const st = loadState();
+  let ok = 0, fix = 0, pend = 0;
+  ITEMS.forEach(it => {
+    const s = (st[it.id] || {}).status || "pendente";
+    if (s === "aprovado") ok++;
+    else if (s === "ajustar") fix++;
+    else pend++;
+  });
+  document.getElementById("sc-total").textContent = ITEMS.length;
+  document.getElementById("sc-ok").textContent = ok;
+  document.getElementById("sc-fix").textContent = fix;
+  document.getElementById("sc-pend").textContent = pend;
+  const pct = Math.round(((ok + fix) / ITEMS.length) * 100);
+  document.getElementById("prog-fill").style.width = pct + "%";
+}
+
+function buildReportText() {
+  const st = loadState();
+  const approved = [], fixes = [], pending = [];
+  ITEMS.forEach(it => {
+    const cur = st[it.id] || { status: "pendente", note: "" };
+    const noteStr = cur.note ? ` — Obs: ${cur.note}` : "";
+    if (cur.status === "aprovado") approved.push(`- [x] ${it.title}${noteStr}`);
+    else if (cur.status === "ajustar") fixes.push(`- [!] ${it.title}${noteStr || " — (especificar ajuste)"}`);
+    else pending.push(`- [ ] ${it.title}${noteStr}`);
+  });
+  const now = new Date().toLocaleString("pt-BR");
+  return [
+    `PARECER DE REVISÃO · BARALHO DO TOQUE (CASA CALMA)`,
+    `Data: ${now} | Aprovados: ${approved.length}/${ITEMS.length} | Ajustes: ${fixes.length} | Pendentes: ${pending.length}`,
+    ``,
+    `✏️ AJUSTES SOLICITADOS (${fixes.length}):`,
+    ...(fixes.length ? fixes : ["- Nenhum ajuste solicitado."]),
+    ``,
+    `✅ APROVADOS (${approved.length}):`,
+    ...(approved.length ? approved : ["- Nenhum item marcado como aprovado ainda."]),
+    ``,
+    `⏳ PENDENTES DE CONFERÊNCIA (${pending.length}):`,
+    ...(pending.length ? pending : ["- Tudo revisado!"]),
+  ].join("\n");
+}
+
+function copyReport(btnEl) {
+  const txt = buildReportText();
+  const done = () => {
+    const orig = btnEl.textContent;
+    btnEl.textContent = "✅ Parecer copiado! Agora cole no chat com o Mathias";
+    btnEl.classList.add("copied");
+    setTimeout(() => { btnEl.textContent = orig; btnEl.classList.remove("copied"); }, 2800);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+  } else {
+    fallbackCopy(txt, done);
+  }
+}
+
+function fallbackCopy(txt, cb) {
+  const ta = document.createElement("textarea");
+  ta.value = txt; document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); cb(); } catch (_) { alert("Copie o texto da aba Parecer."); }
+  document.body.removeChild(ta);
+}
+
+function escapeHtml(s) {
+  return (s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+function statusLabel(s) {
+  if (s === "aprovado") return ["✅ Aprovado", "b-ok"];
+  if (s === "ajustar") return ["✏️ Ajustar", "b-fix"];
+  return ["⏳ Pendente", "b-pend"];
+}
+
+function render() {
+  updateScore();
+  const root = document.getElementById("content");
+  const st = loadState();
+
+  if (currentTab === "parecer") {
+    root.innerHTML = `
+      <div class="group-title">Resumo pronto para enviar no OpenBot</div>
+      <div class="card">
+        <p class="c-desc">Toque em copiar abaixo e cole direto na conversa com o <strong>Mathias</strong> para eu executar todas as correções em lote e seguir para o lançamento.</p>
+        <textarea class="report-box" id="report-preview" readonly>${escapeHtml(buildReportText())}</textarea>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+          <button class="btn-primary accent" style="flex:1;margin:0;" id="btn-copy-inline">📋 Copiar Parecer Completo</button>
+          <button class="v-btn" id="btn-reset" style="padding:12px;">↺ Zerar marcações</button>
+        </div>
+      </div>
+
+      <div class="group-title">Pendências fora desta revisão (Próximas Etapas)</div>
+      <div class="card">
+        <ul class="next-list">
+          <li><strong>Downsell (L-01):</strong> definir se terá downsell após recusa de upsell ou se testa sem downsell primeiro.</li>
+          <li><strong>Produção autoral final dos 50 vídeos do U1:</strong> os 50 brutos sem rosto já estão nas 7 pastas do Drive prontos pro seu agente de produção.</li>
+          <li><strong>Criativos Leva 1 (C1–C30):</strong> ajustes de C1/C2/C3 + produção de C4–C30 com copy humana.</li>
+          <li><strong>Wiapy + Pixel + UTMify (L-02 / L-07):</strong> cadastrar 2 planos, 4 OBs, 3 Upsells, conectar links reais (sair de <code>previa=True</code>) e publicar domínio oficial.</li>
+        </ul>
+      </div>
+    `;
+    document.getElementById("btn-copy-inline").onclick = (e) => copyReport(e.currentTarget);
+    document.getElementById("btn-reset").onclick = () => {
+      if (confirm("Zerar todas as marcações e comentários salvos neste aparelho?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        render();
+      }
+    };
+    return;
+  }
+
+  const list = ITEMS.filter(i => i.tab === currentTab);
+  const groups = [];
+  list.forEach(it => {
+    let g = groups.find(x => x.name === it.group);
+    if (!g) { g = { name: it.group, items: [] }; groups.push(g); }
+    g.items.push(it);
+  });
+
+  root.innerHTML = groups.map(g => `
+    <div class="group-title">${escapeHtml(g.name)}</div>
+    ${g.items.map(it => {
+      const cur = st[it.id] || { status: it.defaultStatus || "pendente", note: "" };
+      const [lbl, bcls] = statusLabel(cur.status);
+
+      let mediaBlock = "";
+      if (it.url) {
+        mediaBlock = `<a class="btn-primary" href="${it.url}" target="_blank" rel="noopener">${escapeHtml(it.cta || "Abrir visão do cliente ↗")}</a>`;
+      }
+      if (it.audio) {
+        mediaBlock = `
+          <div class="wa-box">
+            <div class="wa-top">
+              <span class="wa-label">🟢 Áudio estilo WhatsApp · Clara Mendes</span>
+              <button class="speed-btn" data-speed="${it.id}">1.0x</button>
+            </div>
+            <audio controls preload="metadata" id="aud-${it.id}" src="${it.audio}"></audio>
+          </div>
+          <details>
+            <summary>📝 Ler roteiro completo</summary>
+            <div class="script-text">${escapeHtml(it.script)}</div>
+          </details>
+          <div class="links-grid">
+            <a class="ext-link" href="${it.driveUrl}" target="_blank">📁 Abrir MP3 no Google Drive</a>
+          </div>
+        `;
+      }
+      if (it.links) {
+        mediaBlock = `<div class="links-grid">${it.links.map(l => `<a class="ext-link" href="${l.url}" target="_blank">${escapeHtml(l.label)}</a>`).join("")}</div>`;
+      }
+
+      return `
+        <article class="card st-${cur.status}" data-id="${it.id}">
+          <div class="c-head">
+            <h2 class="c-title">${escapeHtml(it.title)}</h2>
+            <span class="c-badge ${bcls}">${lbl}</span>
+          </div>
+          <div class="c-sub">${escapeHtml(it.badge)}</div>
+          <p class="c-desc">${escapeHtml(it.desc)}</p>
+          ${it.checklist ? `<div class="c-check"><strong>O que conferir:</strong> ${escapeHtml(it.checklist)}</div>` : ""}
+          ${mediaBlock}
+          <div class="verdict-row">
+            <button class="v-btn ok ${cur.status === "aprovado" ? "active" : ""}" data-act="aprovado" data-id="${it.id}">✅ Aprovar</button>
+            <button class="v-btn fix ${cur.status === "ajustar" ? "active" : ""}" data-act="ajustar" data-id="${it.id}">✏️ Pedir ajuste</button>
+          </div>
+          <div class="note-wrap">
+            <textarea data-note="${it.id}" placeholder="Observação ou sugestão de correção (salva automaticamente)...">${escapeHtml(cur.note)}</textarea>
+          </div>
+        </article>
+      `;
+    }).join("")}
+  `).join("");
+
+  root.querySelectorAll("[data-act]").forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.id;
+      const act = btn.dataset.act;
+      const s = loadState();
+      s[id] = { status: act, note: (s[id] && s[id].note) || "" };
+      saveState(s);
+      render();
+    };
+  });
+
+  root.querySelectorAll("[data-note]").forEach(ta => {
+    ta.oninput = () => {
+      const id = ta.dataset.note;
+      const s = loadState();
+      const cur = s[id] || { status: "pendente", note: "" };
+      cur.note = ta.value;
+      if (ta.value.trim() && cur.status === "pendente") cur.status = "ajustar";
+      s[id] = cur;
+      saveState(s);
+      updateScore();
+    };
+  });
+
+  root.querySelectorAll("[data-speed]").forEach(btn => {
+    const speeds = [1.0, 1.25, 1.5, 2.0];
+    let idx = 0;
+    btn.onclick = () => {
+      idx = (idx + 1) % speeds.length;
+      const aud = document.getElementById("aud-" + btn.dataset.speed);
+      if (aud) aud.playbackRate = speeds[idx];
+      btn.textContent = speeds[idx].toFixed(2).replace(".00", ".0") + "x";
+    };
+  });
+}
+
+document.querySelectorAll(".tab-btn").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    currentTab = b.dataset.tab;
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+});
+
+document.getElementById("sticky-copy").onclick = (e) => copyReport(e.currentTarget);
+
+render();
+</script>
+</body>
+</html>

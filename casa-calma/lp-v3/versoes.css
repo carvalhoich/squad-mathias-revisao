@@ -1,0 +1,60 @@
+.pg .count p:last-child{color:#4D675A}
+.pg .zoom{padding:0;border:0;background:none;cursor:zoom-in;display:block}
+.pg .zoom img{display:block;width:100%;height:auto;border-radius:14px}
+.objetivos{max-width:960px;margin:22px auto;padding:0 16px;display:grid;gap:12px}
+.objetivo p{line-height:1.45;font-size:14px;color:#2E2621}
+.objetivo b{display:block;font-size:17px;color:#1D463B}
+.v1 .objetivos{max-width:740px;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr))}
+.v1 .objetivo{display:flex;align-items:center;gap:16px;border-bottom:1px solid #1D463B22;padding-bottom:10px}
+.v1 .objetivo button{flex:0 0 66px}
+.v2 .objetivos{text-align:center;justify-items:center;gap:18px}
+.escolhas{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.escolhas button{padding:9px 12px;border-radius:30px;border:1px solid #6E8B74;color:#1D463B;font-weight:700;background:transparent;cursor:pointer}
+.escolhas [aria-pressed=true]{color:#F5EFE6;background:#1D463B}
+.v2 .objetivo button{width:min(72vw,300px);box-shadow:0 10px 24px #1D463B26;border-radius:14px}
+.v2 .objetivo p{margin-top:14px;font-size:17px;font-weight:700}
+.v3 .objetivos{display:flex;overflow:auto;scroll-snap-type:x mandatory;scroll-padding:16px;max-width:1140px;padding-bottom:12px}
+.v3 .objetivo{flex:0 0 min(69vw,210px);scroll-snap-align:start}
+.v3 .objetivo p{margin:12px 3px}
+.dupla{display:flex;justify-content:center;margin:30px auto}
+.dupla button{width:min(40%,210px);transform:rotate(-7deg);box-shadow:0 8px 20px #1D463B29}
+.dupla button+button{transform:rotate(6deg);margin-left:-5%}
+.pg .testi-row .tcard{padding:14px 14px 20px}
+.pg .testi-row .tcard .zoom{margin:0 auto 16px;width:100%}
+.pg .testi-row .tcard .zoom img{aspect-ratio:3/4;object-fit:cover}
+.pg .testi-row .tcard blockquote{font-size:.92rem}
+.v1 .pg .testi-row .tcard .zoom{width:130px}
+.v2 .pg .testi-row .tcard .zoom{width:78%}
+.pg .testi-row .tcard figcaption{margin-top:10px}
+.kit{display:flex;justify-content:center;align-items:center;padding:12px 0 21px;isolation:isolate;--size:clamp(75px,23vw,112px)}
+.kit img{height:var(--size);width:calc(var(--size)*.75);object-fit:cover;border-radius:6px;box-shadow:0 3px 10px #1D463B38;transform:rotate(-10deg)}
+.kit img+img{margin-left:calc(var(--size)*-.22);transform:rotate(-3deg)}
+.kit img:first-child{width:var(--size)}
+.kit img:nth-child(3){transform:rotate(5deg)}
+.kit img:last-child{transform:rotate(11deg)}
+.v1 .kit{float:left;--size:54px;padding:5px 0 12px}
+.v1 .pg .plan{display:block}
+.v1 .pg .plan ul{clear:both}
+.v1 .pg .plan small{font-size:11px}
+.v1 .pg .plan strong{font-size:1.5rem}
+.v3 .kit{--size:clamp(86px,26vw,142px)}
+.pg .plan ul li{color:#2E2621}
+.pg .zoom:focus-visible{outline:3px solid #B85530}
+@media(min-width:900px){.pg .testi-row{max-width:1160px;margin:auto;padding-inline:16px;mask-image:none}.pg .testi-row .tcard{flex:1 0 0}.v1 .pg .plan{display:flex}.v1 .kit{--size:79px}}
+
+.ugc{margin:1.3rem auto;width:min(100%,35svh,330px);min-width:min(260px,100%);text-align:center}
+.ugc video,.sequencia{width:100%;aspect-ratio:9/16;border-radius:20px;background:#1D463B;box-shadow:0 12px 26px #1D463B24}
+.ugc-note{display:block;margin-top:.55rem;font-size:.74rem;color:#5B5148;font-weight:600}
+.sequencia{position:relative;display:flex;flex-direction:column;padding:14px;color:#F5EFE6;background:radial-gradient(ellipse at 70% 40%,#2B5E4F,#14332A);container-type:inline-size}
+.etapas,.controle{display:flex;gap:5px}
+.etapas i{flex:1;background:#ffffff42;height:3px;border-radius:3px}
+.etapas .ativa{background:#E8B85A}
+.sequencia small{font-size:11px;margin:10px 0;font-weight:600;color:#DFD5C5}
+.quadro:not([hidden]){flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.quadro span{color:#F2C977;font-size:11.5px;font-weight:700}
+.pg .quadro p{font-size:7.6cqw;line-height:1.25;font-weight:750;letter-spacing:-.02em;text-wrap:balance;color:#FCF8F1}
+.pg .quadro img{width:78%;margin:0 auto;border-radius:10px}
+.pg .quadro img+p{font-size:5.3cqw}
+.controle{margin-top:10px;align-items:center;justify-content:space-between}
+.controle button{border:0;background:#ffffff1c;color:#FCF8F1;border-radius:44px;cursor:pointer;font-size:25px;height:40px;width:40px}
+.controle button:nth-child(2){background:#E8B85A;color:#1D463B;font-size:13px;font-weight:800;width:auto;flex:1}

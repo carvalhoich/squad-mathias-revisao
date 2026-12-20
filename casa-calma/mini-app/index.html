@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex, nofollow"/>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#1D463B"/>
+<title>Sessão Mãos Livres · Baralho do Toque · Casa Calma</title>
+<link rel="manifest" href="./manifest.webmanifest"/>
+<style>
+  :root {
+    --bg: #F5EFE6;
+    --surface: #FFFDF9;
+    --surface-soft: #EFE7DA;
+    --forest: #1D463B;
+    --forest-deep: #132E27;
+    --sage: #6E8B74;
+    --terracotta: #C87D55;
+    --terracotta-dark: #B85530;
+    --ink: #2E2621;
+    --muted: #6C5F55;
+    --border: rgba(46,38,33,0.12);
+    --shadow: 0 12px 30px rgba(29,70,59,0.08);
+    --radius: 20px;
+  }
+  body.night {
+    --bg: #121C18;
+    --surface: #1A2822;
+    --surface-soft: #22342D;
+    --forest: #8BC4A6;
+    --forest-deep: #0C1411;
+    --sage: #7BA68E;
+    --terracotta: #DF956B;
+    --terracotta-dark: #E89D72;
+    --ink: #F2EAE0;
+    --muted: #B6AFA5;
+    --border: rgba(242,234,224,0.12);
+    --shadow: 0 16px 36px rgba(0,0,0,0.45);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.48;
+    transition: background .25s ease, color .25s ease;
+    padding-bottom: 84px;
+  }
+  h1, h2, h3, .serif {
+    font-family: Georgia, "Times New Roman", serif;
+    letter-spacing: -0.01em;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    padding: 12px 16px;
+  }
+  .topbar-inner {
+    max-width: 780px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-mark {
+    width: 36px; height: 36px; border-radius: 12px;
+    background: #1D463B; color: #F5EFE6;
+    display: grid; place-items: center; font-weight: 700; font-size: 16px;
+    flex-shrink: 0;
+  }
+  body.night .brand-mark { background: #264F42; color: #F5EFE6; }
+  .brand-title { font-size: 15px; font-weight: 700; line-height: 1.15; }
+  .brand-sub { font-size: 11px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  .top-actions { display: flex; align-items: center; gap: 8px; }
+  .icon-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .container { max-width: 780px; margin: 0 auto; padding: 18px 16px 24px; }
+  .hero {
+    background: linear-gradient(135deg, #1D463B 0%, #275A4C 100%);
+    color: #F5EFE6; border-radius: 24px; padding: 22px 20px; margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  body.night .hero { background: linear-gradient(135deg, #1B3A31 0%, #132922 100%); border: 1px solid rgba(255,255,255,.08); }
+  .pill-hero {
+    display: inline-block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+    background: rgba(255,255,255,0.14); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.18; font-weight: 700; }
+  .hero p { margin: 0; font-size: 14px; opacity: .9; max-width: 540px; }
+  .hero-stats {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; font-size: 12px; opacity: .92;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.11); padding: 5px 10px; border-radius: 10px;
+  }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px; margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .section-label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--terracotta-dark); font-weight: 700; margin-bottom: 6px;
+  }
+  .card h2 { margin: 0 0 12px; font-size: 20px; }
+  .field-group { margin-bottom: 14px; }
+  .field-title { font-size: 13px; font-weight: 700; margin-bottom: 8px; color: var(--ink); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink);
+    padding: 8px 13px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all .15s ease;
+  }
+  .chip.active {
+    background: #1D463B; color: #F5EFE6; border-color: #1D463B;
+  }
+  body.night .chip.active { background: #6E8B74; color: #0F1915; border-color: #6E8B74; }
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--surface-soft); padding: 12px 14px; border-radius: 14px; margin-bottom: 14px;
+  }
+  .toggle-row label { font-size: 13px; font-weight: 600; cursor: pointer; }
+  .toggle-row small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 400; }
+  .switch { width: 20px; height: 20px; accent-color: #1D463B; cursor: pointer; }
+
+  .cta-main {
+    width: 100%; border: none; border-radius: 16px; padding: 16px 18px;
+    background: #C87D55; color: #FFFDF9; font-size: 16px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 10px 24px rgba(184,85,48,0.26); transition: transform .12s ease;
+  }
+  .cta-main:active { transform: scale(0.99); }
+  .cta-secondary {
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink);
+    border-radius: 14px; padding: 11px 14px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+
+  .preview-plan {
+    margin-top: 12px; padding: 12px 14px; border-radius: 14px;
+    background: var(--surface-soft); font-size: 13px;
+  }
+  .preview-plan strong { color: var(--forest); }
+
+  .grid-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 12px; }
+  .item-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    box-shadow: 0 6px 18px rgba(29,70,59,0.05);
+  }
+  .item-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .code-badge {
+    font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    background: #1D463B; color: #F5EFE6; letter-spacing: .04em;
+  }
+  body.night .code-badge { background: #335E50; }
+  .meta-tag { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+  .item-title { font-family: Georgia, serif; font-size: 17px; font-weight: 700; margin: 2px 0; }
+  .item-sub { font-size: 12.5px; color: var(--muted); margin: 0; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11.5px; color: var(--muted); }
+  .meta-pill {
+    background: var(--surface-soft); padding: 3px 8px; border-radius: 8px;
+  }
+  .item-actions { display: flex; gap: 8px; margin-top: 4px; }
+  .btn-play {
+    flex: 1; border: none; border-radius: 12px; padding: 10px 12px;
+    background: #1D463B; color: #F5EFE6; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  body.night .btn-play { background: #6E8B74; color: #101A16; }
+  .btn-info {
+    border: 1px solid var(--border); background: transparent; color: var(--ink);
+    border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+
+  .search-input {
+    width: 100%; padding: 12px 14px; border-radius: 14px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    font-size: 14px; margin-bottom: 12px;
+  }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+    background: var(--surface); border-top: 1px solid var(--border);
+    display: flex; justify-content: center; padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  }
+  .bottom-nav-inner {
+    width: 100%; max-width: 780px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  }
+  .nav-btn {
+    border: none; background: transparent; color: var(--muted);
+    padding: 7px 4px; border-radius: 12px; font-size: 11.5px; font-weight: 700;
+    cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  }
+  .nav-btn.active { background: var(--surface-soft); color: var(--forest); }
+  .nav-ico { font-size: 17px; line-height: 1; }
+
+  /* Fullscreen Hands-Free Session Overlay */
+  .session-overlay {
+    position: fixed; inset: 0; z-index: 100;
+    background: #12211C; color: #F5EFE6;
+    display: none; flex-direction: column; justify-content: space-between;
+    padding: 16px 18px calc(18px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+  }
+  .session-overlay.open { display: flex; }
+  .session-top {
+    max-width: 680px; width: 100%; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .sess-pill {
+    background: rgba(255,255,255,0.1); color: #E6DDD1;
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .session-body {
+    max-width: 680px; width: 100%; margin: 14px auto; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+  .progress-bar-wrap {
+    width: 100%; height: 6px; background: rgba(255,255,255,0.14); border-radius: 999px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%; background: #C87D55; width: 0%; transition: width .35s linear;
+  }
+  .sess-card-tag {
+    font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: #DF9A73; font-weight: 700;
+  }
+  .sess-card-title {
+    font-family: Georgia, serif; font-size: 28px; margin: 0; line-height: 1.15;
+  }
+  .timer-ring {
+    width: 176px; height: 176px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.06) 58%, rgba(200,125,85,0.28) 100%);
+    border: 4px solid #C87D55;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    margin: 4px 0;
+  }
+  .timer-num { font-size: 46px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+  .timer-sub { font-size: 12px; opacity: .8; margin-top: 4px; text-transform: uppercase; letter-spacing: .06em; }
+  .sess-step-box {
+    width: 100%; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 22px; padding: 20px 18px;
+  }
+  .sess-step-text { font-size: 22px; font-weight: 600; line-height: 1.38; margin: 0 0 10px; }
+  .sess-pista { font-size: 13.5px; color: #D7CEBF; margin: 0; }
+  .sess-next { font-size: 12.5px; color: #A6B8AE; margin-top: 6px; }
+  .pressure-dots { display: inline-flex; gap: 5px; vertical-align: middle; margin-left: 6px; }
+  .p-dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.22); }
+  .p-dot.on { background: #C87D55; }
+  .session-controls {
+    max-width: 680px; width: 100%; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 10px;
+  }
+  .ctrl-btn {
+    border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.08);
+    color: #F5EFE6; border-radius: 16px; padding: 15px 10px; font-size: 15px; font-weight: 700; cursor: pointer;
+  }
+  .ctrl-btn.primary { background: #C87D55; border-color: #C87D55; color: #FFFDF9; }
+
+  /* Modal detalhes carta */
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 80; background: rgba(15,24,20,0.62);
+    display: none; align-items: flex-end; justify-content: center; padding: 16px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-sheet {
+    width: 100%; max-width: 620px; max-height: 86vh; overflow-y: auto;
+    background: var(--surface); color: var(--ink); border-radius: 24px; padding: 20px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+  }
+  .step-line {
+    display: flex; gap: 10px; padding: 10px 12px; border-radius: 12px;
+    background: var(--surface-soft); margin-bottom: 8px; font-size: 13.5px;
+  }
+  .step-num {
+    width: 24px; height: 24px; border-radius: 50%; background: #1D463B; color: #F5EFE6;
+    display: grid; place-items: center; font-size: 12px; font-weight: 700; flex-shrink: 0;
+  }
+  .safety-note {
+    font-size: 12px; color: var(--muted); background: var(--surface-soft);
+    border-left: 3px solid var(--terracotta); padding: 10px 12px; border-radius: 10px; margin-top: 12px;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">🌿</div>
+      <div>
+        <div class="brand-title">Sessão Mãos Livres</div>
+        <div class="brand-sub">Baralho do Toque · Casa Calma</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnSoundTop" title="Som suave na troca de movimento">🔔 Som: On</button>
+      <button class="icon-btn" id="btnNight" title="Alternar modo quarto escuro">🌙 Noite</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- TAB 1: MONTAR SESSÃO -->
+  <section id="tab-montar">
+    <div class="hero">
+      <span class="pill-hero">Plano Completo · 100 Cartas + 16 Roteiros</span>
+      <h1>Escolha em 3 toques e deixe o celular na cama</h1>
+      <p>O cronômetro avança sozinho com aviso sonoro suave e tela acesa, para você conduzir a massagem sem encostar no telefone com a mão de creme.</p>
+      <div class="hero-stats">
+        <span class="hero-stat">🃏 100 cartas reais</span>
+        <span class="hero-stat">⏱️ 16 roteiros prontos</span>
+        <span class="hero-stat" id="statSessions">✨ 0 sessões concluídas</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-label">Montador Inteligente</div>
+      <h2>Monte sua sessão de hoje</h2>
+
+      <div class="field-group">
+        <div class="field-title">1. Como vai ser hoje?</div>
+        <div class="chips" id="chipsModo">
+          <button class="chip active" data-val="casal">A dois (Casal)</button>
+          <button class="chip" data-val="autonomo">Sozinho(a) (Solo)</button>
+          <button class="chip" data-val="todos">Tanto faz</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-title">2. Quanto tempo você tem?</div>
+        <div class="chips" id="chipsTempo">
+          <button class="chip" data-val="5">5 min</button>
+          <button class="chip" data-val="10">10 min</button>
+          <button class="chip active" data-val="15">15 min</button>
+          <button class="chip" data-val="20">20 min</button>
+          <button class="chip" data-val="30">30 min</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-title">3. Região que está pedindo descanso</div>
+        <div class="chips" id="chipsRegiao">
+          <button class="chip active" data-val="todas">Corpo todo / Surpresa</button>
+          <button class="chip" data-val="ombros">Ombros &amp; Pescoço</button>
+          <button class="chip" data-val="costas">Costas &amp; Lombar</button>
+          <button class="chip" data-val="pés">Pés &amp; Pernas</button>
+          <button class="chip" data-val="mãos">Mãos &amp; Braços</button>
+          <button class="chip" data-val="rosto">Rosto &amp; Cabeça</button>
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <label for="chkPoupa">
+          Poupar polegares (priorizar palmas e antebraço)
+          <small>Ideal para evitar cansaço nas mãos durante sessões maiores</small>
+        </label>
+        <input type="checkbox" id="chkPoupa" class="switch"/>
+      </div>
+
+      <button class="cta-main" id="btnStartCustom">▶ Iniciar Sessão Mãos Livres</button>
+      <div class="preview-plan" id="previewPlan"></div>
+    </div>
+
+    <div class="safety-note">
+      <strong>Uso educativo e seguro:</strong> mantenha pressão confortável (níveis 1 a 3/5), evite a parte frontal do pescoço e diretamente sobre a coluna, e interrompa diante de qualquer desconforto. Não substitui atendimento profissional de saúde.
+    </div>
+  </section>
+
+  <!-- TAB 2: 16 ROTEIROS PRONTOS -->
+  <section id="tab-roteiros" class="hidden">
+    <div class="card">
+      <div class="section-label">Sequências Encadeadas Oficiais</div>
+      <h2>16 Roteiros Prontos (15, 20 e 45 min)</h2>
+      <div class="chips" id="filterRoteiroModo">
+        <button class="chip active" data-val="todos">Todos (16)</button>
+        <button class="chip" data-val="casal">Casal (11)</button>
+        <button class="chip" data-val="autonomo">Solo (5)</button>
+      </div>
+    </div>
+    <div class="grid-list" id="listRoteiros"></div>
+  </section>
+
+  <!-- TAB 3: 100 CARTAS -->
+  <section id="tab-cartas" class="hidden">
+    <div class="card">
+      <div class="section-label">Catálogo Completo</div>
+      <h2>Todas as 100 Cartas do Baralho</h2>
+      <input type="search" id="searchCartas" class="search-input" placeholder="Buscar por código (ex: 01, 45), nome ou região (ombros, pés, costas)..."/>
+      <div class="chips" id="filterCartaCat">
+        <button class="chip active" data-val="todas">Todas (100)</button>
+        <button class="chip" data-val="ombros">Ombros</button>
+        <button class="chip" data-val="costas">Costas</button>
+        <button class="chip" data-val="lombar">Lombar</button>
+        <button class="chip" data-val="pés">Pés</button>
+        <button class="chip" data-val="pernas">Pernas</button>
+        <button class="chip" data-val="mãos">Mãos</button>
+        <button class="chip" data-val="braços">Braços</button>
+        <button class="chip" data-val="rosto">Rosto</button>
+        <button class="chip" data-val="cabeça">Cabeça</button>
+        <button class="chip" data-val="dupla">Roteiros Casal</button>
+        <button class="chip" data-val="solo">Roteiros Solo</button>
+      </div>
+    </div>
+    <div class="grid-list" id="listCartas"></div>
+  </section>
+
+  <!-- TAB 4: GUIA & SEGURANÇA -->
+  <section id="tab-guia" class="hidden">
+    <div class="card">
+      <div class="section-label">Guia Rápido Casa Calma</div>
+      <h2>Antes de encostar na pele</h2>
+      <div class="step-line"><span class="step-num">1</span><div><strong>Mãos mornas e unhas aparadas:</strong> lave as mãos em água morna e esfregue as palmas por 10 segundos antes de começar.</div></div>
+      <div class="step-line"><span class="step-num">2</span><div><strong>Sinal combinado de pausa:</strong> pergunte "posso começar assim?" e combine que qualquer "mais leve" ou "pode parar" é atendido na hora.</div></div>
+      <div class="step-line"><span class="step-num">3</span><div><strong>Escala de pressão (1 a 3/5):</strong> 1 = toque pena, 2 = acolhimento suave (padrão Casa Calma), 3 = firme confortável com peso do corpo. Nunca gere dor aguda.</div></div>
+      <div class="step-line"><span class="step-num">4</span><div><strong>Zonas proibidas para leigos:</strong> nunca pressione a frente do pescoço (garganta), diretamente sobre as vértebras da coluna, varizes salientes, feridas ou articulações inchadas.</div></div>
+      <div class="step-line"><span class="step-num">5</span><div><strong>Quando adiar a sessão:</strong> febre, gripe/infecção aguda, suspeita de trombose/coágulos, traumas recentes ou condições de saúde sem liberação médica.</div></div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button class="nav-btn active" data-tab="montar"><span class="nav-ico">✨</span>Montar</button>
+    <button class="nav-btn" data-tab="roteiros"><span class="nav-ico">🗓️</span>16 Roteiros</button>
+    <button class="nav-btn" data-tab="cartas"><span class="nav-ico">🃏</span>100 Cartas</button>
+    <button class="nav-btn" data-tab="guia"><span class="nav-ico">🛡️</span>Segurança</button>
+  </div>
+</nav>
+
+<!-- MODAL DETALHES DA CARTA -->
+<div class="modal-bg" id="cardModal">
+  <div class="modal-sheet" id="cardModalBody"></div>
+</div>
+
+<!-- OVERLAY SESSÃO MÃOS LIVRES -->
+<div class="session-overlay" id="sessionOverlay">
+  <div class="session-top">
+    <button class="sess-pill" id="btnCloseSession">✕ Encerrar</button>
+    <span class="sess-pill" id="wakeBadge">☀️ Tela acesa</span>
+    <button class="sess-pill" id="btnSoundSess">🔔 Sino On</button>
+  </div>
+
+  <div class="session-body">
+    <div style="width:100%">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:#B7C4BC;margin-bottom:6px;">
+        <span id="sessCounter">Passo 1 de 6</span>
+        <span id="sessTotalLeft">Restam 15:00</span>
+      </div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="sessProgress"></div></div>
+    </div>
+
+    <div class="sess-card-tag" id="sessCardTag">PREPARO INICIAL</div>
+    <h2 class="sess-card-title" id="sessCardTitle">Aqueça as palmas</h2>
+
+    <div class="timer-ring">
+      <div class="timer-num" id="sessTimer">00:10</div>
+      <div class="timer-sub" id="sessPhase">PREPARE-SE</div>
+    </div>
+
+    <div class="sess-step-box">
+      <p class="sess-step-text" id="sessStepText">Lave as mãos, espalhe um pouco de creme e pergunte se pode começar.</p>
+      <p class="sess-pista" id="sessPista">Pressão sugerida: 2/5 · Ritmo lento e contínuo.</p>
+      <div class="sess-next" id="sessNext">A seguir: ...</div>
+    </div>
+  </div>
+
+  <div class="session-controls">
+    <button class="ctrl-btn" id="btnPrevStep">← Anterior</button>
+    <button class="ctrl-btn primary" id="btnTogglePause">⏸ Pausar</button>
+    <button class="ctrl-btn" id="btnNextStep">Próximo →</button>
+  </div>
+</div>
+
+<script>
+const CARDS = [{"id":"M01-001","codigo":"01","modelo":"M01","categoria":"ombros","nivel":"inicial","titulo":"OMBROS TENSOS","subtitulo":"SOLTURA DO TRAPÉZIO (5 MIN)","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":5,"poupa":false,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Apoie as mãos nos ombros e deslize para fora aquecendo.","seg":120,"icone":"fora"},{"ordem":2,"texto":"Polegares na base do pescoço em círculos suaves.","seg":60,"icone":"circulo"},{"ordem":3,"texto":"Amasse o trapézio alternando as mãos em ritmo calmo.","seg":120,"icone":"alternar"}],"avisos":["Evite a garganta e a coluna. Use as polpas dos dedos se cansar.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Apoie as mãos nos ombros e deslize para fora aquecendo.","pista":"2/5 no máximo, em ritmo lento. Evite a garganta e a coluna. Use as polpas dos dedos se cansar.","encerramento":"Amasse o trapézio alternando as mãos em ritmo calmo. Faça uma pausa."},"proxima":"02"},{"id":"M01-002","codigo":"02","modelo":"M01","categoria":"costas","nivel":"inicial","titulo":"COSTAS RÍGIDAS","subtitulo":"DESLIZAMENTO EM LEQUE (5 MIN)","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama","pressao":2,"duracao":5,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Mãos abertas ao lado da coluna (nunca sobre os ossos).","seg":60,"icone":"apoio"},{"ordem":2,"texto":"Deslize até a lombar e abra em leque pelas laterais.","seg":180,"icone":"deslizar"},{"ordem":3,"texto":"Alterne subindo e descendo em ritmo contínuo (5x).","seg":60,"icone":"alternar"}],"avisos":["Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Mãos abertas ao lado da coluna (nunca sobre os ossos).","pista":"2/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Alterne subindo e descendo em ritmo contínuo (5x). Faça uma pausa."},"proxima":"03"},{"id":"M01-003","codigo":"03","modelo":"M01","categoria":"lombar","nivel":"inicial","titulo":"PESO NA LOMBAR","subtitulo":"CALOR E AMASSAMENTO (3 MIN)","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama","pressao":2,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Mãos opostas na cintura, deslizando uma rumo à outra.","seg":45,"icone":"ajuste"},{"ordem":2,"texto":"Alterne de lado a lado gerando calor agradável.","seg":75,"icone":"alternar"},{"ordem":3,"texto":"Finalize com amassamento leve diminuindo o ritmo.","seg":60,"icone":"alternar"}],"avisos":["Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Mãos opostas na cintura, deslizando uma rumo à outra.","pista":"2/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Finalize com amassamento leve diminuindo o ritmo. Faça uma pausa."},"proxima":"24"},{"id":"M01-004","codigo":"04","modelo":"M01","categoria":"rosto","nivel":"inicial","titulo":"MENTE ACELERADA","subtitulo":"RELAXAMENTO FACIAL (3 MIN)","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Envolva o queixo e deslize pelas bochechas até a testa.","seg":45,"icone":"ajuste"},{"ordem":2,"texto":"Deslize suave do centro do queixo até as orelhas.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Termine com toques lentos e circulares nas têmporas.","seg":60,"icone":"circulo"}],"avisos":["Evite olhos e garganta.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Envolva o queixo e deslize pelas bochechas até a testa.","pista":"1/5 no máximo, em ritmo lento. Evite olhos e garganta.","encerramento":"Termine com toques lentos e circulares nas têmporas. Faça uma pausa."},"proxima":"29"},{"id":"M01-005","codigo":"05","modelo":"M01","categoria":"pés","nivel":"inicial","titulo":"PÉS CANSADOS","subtitulo":"RITUAL DOS PÉS (5 MIN)","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":5,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Envolva o pé entre as mãos e deslize do tornozelo aos dedos.","seg":60,"icone":"ajuste"},{"ordem":2,"texto":"Apoie o calcanhar e alongue suavemente a ponta dos dedos.","seg":180,"icone":"apoio"},{"ordem":3,"texto":"Finalize com círculos lentos na sola e deixe descansar.","seg":60,"icone":"circulo"}],"avisos":["Não force os dedos.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa. Seque os pés antes de levantar.","inicio":"“Posso começar assim?” Envolva o pé entre as mãos e deslize do tornozelo aos dedos.","pista":"2/5 no máximo, em ritmo lento. Não force os dedos.","encerramento":"Finalize com círculos lentos na sola e deixe descansar. Faça uma pausa."},"proxima":"27"},{"id":"M02-006","codigo":"06","modelo":"M02","categoria":"mãos","nivel":"inicial","titulo":"Palma inteira","subtitulo":"Poupe as mãos","comando":"Teste sem forçar o polegar.","modo":"casal","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Apoie o antebraço da pessoa numa almofada.","seg":30,"icone":"apoio"},{"ordem":2,"texto":"Deslize com a palma e deixe o polegar solto.","seg":90,"icone":"deslizar"},{"ordem":3,"texto":"Se o punho dobrar, aproxime o assento.","seg":60,"icone":"ajuste"}],"avisos":["Não force as juntas.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Apoie o antebraço da pessoa numa almofada.","pista":"1/5 no máximo, em ritmo lento. Não force as juntas.","encerramento":"Se o punho dobrar, aproxime o assento. Faça uma pausa."},"proxima":"11"},{"id":"M03-007","codigo":"07","modelo":"M03","categoria":"ombros","nivel":"inicial","titulo":"Primeiro contato","subtitulo":"Prepare o ambiente","comando":"Ajuste antes de seguir.","modo":"casal","ambiente":"cama ou sofá","pressao":1,"duracao":4,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Combine um sinal de pausa.","seg":60,"icone":"perguntar"},{"ordem":2,"texto":"Pouse as palmas sobre a camiseta.","seg":120,"icone":"apoio"},{"ordem":3,"texto":"Pergunte se prefere menos contato e ajuste.","seg":60,"icone":"perguntar"}],"avisos":["Evite a garganta e a coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Combine um sinal de pausa.","pista":"1/5 no máximo, em ritmo lento. Evite a garganta e a coluna.","encerramento":"Pergunte se prefere menos contato e ajuste. Faça uma pausa."},"proxima":"01"},{"id":"M03-008","codigo":"08","modelo":"M03","categoria":"mãos","nivel":"inicial","titulo":"Creme na medida","subtitulo":"Prepare o ambiente","comando":"Ajuste antes de seguir.","modo":"autonomo","ambiente":"cama ou sofá","pressao":1,"duracao":2,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Escolha um creme corporal já conhecido.","seg":30,"icone":"gota"},{"ordem":2,"texto":"Aqueça uma gota entre as palmas, sem fogo nem micro-ondas.","seg":30,"icone":"alternar"},{"ordem":3,"texto":"Teste no próprio braço e retire o excesso.","seg":60,"icone":"deslizar"}],"avisos":["Evite olhos e pele irritada. Limpe o excesso para não escorregar.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço.","inicio":"Confira o próprio conforto. Escolha um creme corporal já conhecido.","pista":"1/5 no máximo, em ritmo lento. Evite olhos e pele irritada. Limpe o excesso para não escorregar.","encerramento":"Teste no próprio braço e retire o excesso. Faça uma pausa."},"proxima":"14"},{"id":"M03-009","codigo":"09","modelo":"M03","categoria":"costas","nivel":"inicial","titulo":"Cama baixa","subtitulo":"Prepare o ambiente","comando":"Ajuste antes de seguir.","modo":"casal","ambiente":"cama","pressao":1,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Peça que a pessoa se deite de lado.","seg":30,"icone":"ajuste"},{"ordem":2,"texto":"Sente perto e alcance só o ombro próximo.","seg":90,"icone":"apoio"},{"ordem":3,"texto":"Se precisar se curvar, mude de lugar.","seg":60,"icone":"ajuste"}],"avisos":["Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Peça que a pessoa se deite de lado.","pista":"1/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Se precisar se curvar, mude de lugar. Faça uma pausa."},"proxima":"02"},{"id":"M03-010","codigo":"10","modelo":"M03","categoria":"braços","nivel":"inicial","titulo":"Sofá estreito","subtitulo":"Prepare o ambiente","comando":"Ajuste antes de seguir.","modo":"casal","ambiente":"sofá","pressao":1,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Sentem lado a lado com os pés apoiados.","seg":30,"icone":"apoio"},{"ordem":2,"texto":"Sustente o braço numa almofada.","seg":45,"icone":"apoio"},{"ordem":3,"texto":"Deslize na parte macia sem erguer o ombro.","seg":105,"icone":"deslizar"}],"avisos":["Evite cotovelos e punhos.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Sentem lado a lado com os pés apoiados.","pista":"1/5 no máximo, em ritmo lento. Evite cotovelos e punhos.","encerramento":"Deslize na parte macia sem erguer o ombro. Faça uma pausa."},"proxima":"13"},{"id":"M02-011","codigo":"11","modelo":"M02","categoria":"mãos","nivel":"inicial","titulo":"Polegares em pausa","subtitulo":"Poupe as mãos","comando":"Teste sem forçar o polegar.","modo":"casal","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Encoste as palmas no dorso da mão.","seg":45,"icone":"ajuste"},{"ordem":2,"texto":"Troque o aperto por um contato parado.","seg":75,"icone":"alternar"},{"ordem":3,"texto":"Solte os dedos e verifique se ficaram leves.","seg":60,"icone":"soltar"}],"avisos":["Não force as juntas.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Encoste as palmas no dorso da mão.","pista":"1/5 no máximo, em ritmo lento. Não force as juntas.","encerramento":"Solte os dedos e verifique se ficaram leves. Faça uma pausa."},"proxima":"06"},{"id":"M03-012","codigo":"12","modelo":"M03","categoria":"ombros","nivel":"inicial","titulo":"Ritmo combinado","subtitulo":"Prepare o ambiente","comando":"Ajuste antes de seguir.","modo":"casal","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Faça uma passagem curta no ombro.","seg":30,"icone":"deslizar"},{"ordem":2,"texto":"Repita mais devagar, sem aumentar a força.","seg":90,"icone":"alternar"},{"ordem":3,"texto":"Pergunte qual ritmo repetir e siga a escolha.","seg":60,"icone":"perguntar"}],"avisos":["Evite a garganta e a coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Faça uma passagem curta no ombro.","pista":"1/5 no máximo, em ritmo lento. Evite a garganta e a coluna.","encerramento":"Pergunte qual ritmo repetir e siga a escolha. Faça uma pausa."},"proxima":"01"},{"id":"M02-013","codigo":"13","modelo":"M02","categoria":"braços","nivel":"inicial","titulo":"Pulso alinhado","subtitulo":"Poupe as mãos","comando":"Teste sem forçar o polegar.","modo":"casal","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Apoie o cotovelo junto ao corpo.","seg":30,"icone":"apoio"},{"ordem":2,"texto":"Mova o tronco ao deslizar a palma no braço.","seg":90,"icone":"deslizar"},{"ordem":3,"texto":"Encurte o percurso se o pulso dobrar.","seg":60,"icone":"ajuste"}],"avisos":["Evite cotovelos e punhos.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Apoie o cotovelo junto ao corpo.","pista":"1/5 no máximo, em ritmo lento. Evite cotovelos e punhos.","encerramento":"Encurte o percurso se o pulso dobrar. Faça uma pausa."},"proxima":"10"},{"id":"M03-014","codigo":"14","modelo":"M03","categoria":"mãos","nivel":"inicial","titulo":"Pausa sem tela","subtitulo":"Prepare o ambiente","comando":"Ajuste antes de seguir.","modo":"autonomo","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Separe a carta antes de usar creme.","seg":30,"icone":"apoio"},{"ordem":2,"texto":"Apoie o celular onde dê para ler sem girar.","seg":30,"icone":"apoio"},{"ordem":3,"texto":"Ensaie o gesto no ar e deixe a tela quieta.","seg":120,"icone":"deslizar"}],"avisos":["Deixe o celular em apoio firme, longe do creme.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço.","inicio":"Confira o próprio conforto. Separe a carta antes de usar creme.","pista":"1/5 no máximo, em ritmo lento. Deixe o celular em apoio firme, longe do creme.","encerramento":"Ensaie o gesto no ar e deixe a tela quieta. Faça uma pausa."},"proxima":"08"},{"id":"M03-015","codigo":"15","modelo":"M03","categoria":"costas","nivel":"inicial","titulo":"Contato sobre tecido","subtitulo":"Prepare o ambiente","comando":"Ajuste antes de seguir.","modo":"casal","ambiente":"cama","pressao":1,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Alise as dobras da camiseta nas costas.","seg":45,"icone":"deslizar"},{"ordem":2,"texto":"Pouse as mãos longe da coluna.","seg":75,"icone":"apoio"},{"ordem":3,"texto":"Se o tecido prender, levante e reposicione.","seg":60,"icone":"soltar"}],"avisos":["Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Alise as dobras da camiseta nas costas.","pista":"1/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Se o tecido prender, levante e reposicione. Faça uma pausa."},"proxima":"02"},{"id":"M01-016","codigo":"16","modelo":"M01","categoria":"ombros","nivel":"inicial","titulo":"Onda nos ombros","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":5,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Repouse uma palma em cada ombro.","seg":60,"icone":"apoio"},{"ordem":2,"texto":"Alterne o contato sem empurrar para baixo.","seg":180,"icone":"alternar"},{"ordem":3,"texto":"Termine apoiando as duas mãos juntas.","seg":60,"icone":"soltar"}],"avisos":["Evite a garganta e a coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Repouse uma palma em cada ombro.","pista":"2/5 no máximo, em ritmo lento. Evite a garganta e a coluna.","encerramento":"Termine apoiando as duas mãos juntas. Faça uma pausa."},"proxima":"01"},{"id":"M01-017","codigo":"17","modelo":"M01","categoria":"braços","nivel":"inicial","titulo":"Caminho do braço","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Apoie o braço ao lado do corpo.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Deslize do meio do braço até perto do ombro.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Volte pelo ar e repita do outro lado.","seg":60,"icone":"repetir"}],"avisos":["Evite cotovelos e punhos.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Apoie o braço ao lado do corpo.","pista":"2/5 no máximo, em ritmo lento. Evite cotovelos e punhos.","encerramento":"Volte pelo ar e repita do outro lado. Faça uma pausa."},"proxima":"18"},{"id":"M01-018","codigo":"18","modelo":"M01","categoria":"braços","nivel":"inicial","titulo":"Duas faixas","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Com a palma para baixo, apoie o antebraço.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Percorra a faixa externa sem tocar o cotovelo.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Mude para a faixa central e volte de leve.","seg":60,"icone":"deslizar"}],"avisos":["Evite cotovelos e punhos.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Com a palma para baixo, apoie o antebraço.","pista":"2/5 no máximo, em ritmo lento. Evite cotovelos e punhos.","encerramento":"Mude para a faixa central e volte de leve. Faça uma pausa."},"proxima":"19"},{"id":"M01-019","codigo":"19","modelo":"M01","categoria":"mãos","nivel":"inicial","titulo":"Mãos em concha","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":5,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Receba uma mão entre as suas.","seg":60,"icone":"ajuste"},{"ordem":2,"texto":"Acompanhe o contorno da palma sem apertar.","seg":180,"icone":"deslizar"},{"ordem":3,"texto":"Abra a concha devagar e troque de mão.","seg":60,"icone":"fora"}],"avisos":["Não force as juntas.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Receba uma mão entre as suas.","pista":"2/5 no máximo, em ritmo lento. Não force as juntas.","encerramento":"Abra a concha devagar e troque de mão. Faça uma pausa."},"proxima":"20"},{"id":"M01-020","codigo":"20","modelo":"M01","categoria":"mãos","nivel":"inicial","titulo":"Leque na palma","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Apoie o dorso na sua mão aberta.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Passe dois dedos do centro até cada base dos dedos.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Varie a direção como um leque e solte.","seg":60,"icone":"fora"}],"avisos":["Não force as juntas.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Apoie o dorso na sua mão aberta.","pista":"2/5 no máximo, em ritmo lento. Não force as juntas.","encerramento":"Varie a direção como um leque e solte. Faça uma pausa."},"proxima":"21"},{"id":"M01-021","codigo":"21","modelo":"M01","categoria":"mãos","nivel":"inicial","titulo":"Dedos um a um","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Apoie a palma sobre uma toalha.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Deslize de cada base à ponta sem puxar.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Termine cobrindo todos os dedos.","seg":60,"icone":"soltar"}],"avisos":["Não force as juntas.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Apoie a palma sobre uma toalha.","pista":"2/5 no máximo, em ritmo lento. Não force as juntas.","encerramento":"Termine cobrindo todos os dedos. Faça uma pausa."},"proxima":"22"},{"id":"M01-022","codigo":"22","modelo":"M01","categoria":"costas","nivel":"inicial","titulo":"Duas margens","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama","pressao":2,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Com a pessoa de lado, localize a coluna sem tocar.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Faça um traço curto na parte macia de um lado.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Mude de posição para repetir do outro lado.","seg":60,"icone":"ajuste"}],"avisos":["Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Com a pessoa de lado, localize a coluna sem tocar.","pista":"2/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Mude de posição para repetir do outro lado. Faça uma pausa."},"proxima":"02"},{"id":"M01-023","codigo":"23","modelo":"M01","categoria":"costas","nivel":"inicial","titulo":"Círculos nas costas","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama","pressao":2,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Pouse a palma abaixo do ombro, fora do osso.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Desenhe círculos pequenos sobre a camiseta.","seg":75,"icone":"circulo"},{"ordem":3,"texto":"Diminua a volta até a palma parar.","seg":60,"icone":"circulo"}],"avisos":["Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Pouse a palma abaixo do ombro, fora do osso.","pista":"2/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Diminua a volta até a palma parar. Faça uma pausa."},"proxima":"02"},{"id":"M01-024","codigo":"24","modelo":"M01","categoria":"lombar","nivel":"inicial","titulo":"Faixa lateral","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama","pressao":2,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Apoie a pessoa de lado com travesseiro.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Passe a palma pela lateral da cintura.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Volte sem pressão e convide a trocar de lado.","seg":60,"icone":"repetir"}],"avisos":["Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Apoie a pessoa de lado com travesseiro.","pista":"2/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Volte sem pressão e convide a trocar de lado. Faça uma pausa."},"proxima":"03"},{"id":"M01-025","codigo":"25","modelo":"M01","categoria":"pernas","nivel":"inicial","titulo":"Coxa por cima","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Com a pessoa sentada, cubra a coxa com tecido.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Deslize no meio da face superior da coxa.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Pare antes do joelho e levante a mão.","seg":60,"icone":"soltar"}],"avisos":["Evite joelhos e virilha.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Com a pessoa sentada, cubra a coxa com tecido.","pista":"2/5 no máximo, em ritmo lento. Evite joelhos e virilha.","encerramento":"Pare antes do joelho e levante a mão. Faça uma pausa."},"proxima":"26"},{"id":"M01-026","codigo":"26","modelo":"M01","categoria":"pernas","nivel":"inicial","titulo":"Lateral da coxa","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Deixe uma almofada entre os joelhos de lado.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Pouse a mão no meio da lateral da coxa.","seg":75,"icone":"apoio"},{"ordem":3,"texto":"Alterne três pontos de apoio sem apertar.","seg":60,"icone":"alternar"}],"avisos":["Evite joelhos e virilha.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Deixe uma almofada entre os joelhos de lado.","pista":"2/5 no máximo, em ritmo lento. Evite joelhos e virilha.","encerramento":"Alterne três pontos de apoio sem apertar. Faça uma pausa."},"proxima":"25"},{"id":"M01-027","codigo":"27","modelo":"M01","categoria":"pés","nivel":"inicial","titulo":"Calcanhar acolhido","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Apoie o pé em uma toalha dobrada.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Faça uma concha ao redor do calcanhar.","seg":75,"icone":"ajuste"},{"ordem":3,"texto":"Abra os dedos devagar e deixe o pé pousar.","seg":60,"icone":"fora"}],"avisos":["Não force os dedos.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa. Seque os pés antes de levantar.","inicio":"“Posso começar assim?” Apoie o pé em uma toalha dobrada.","pista":"2/5 no máximo, em ritmo lento. Não force os dedos.","encerramento":"Abra os dedos devagar e deixe o pé pousar. Faça uma pausa."},"proxima":"05"},{"id":"M01-028","codigo":"28","modelo":"M01","categoria":"pés","nivel":"inicial","titulo":"Arco do pé","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Sustente o calcanhar sem girar o pé.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Passe os dedos juntos pelo arco da sola.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Volte com menos contato e troque de pé.","seg":60,"icone":"repetir"}],"avisos":["Não force os dedos.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa. Seque os pés antes de levantar.","inicio":"“Posso começar assim?” Sustente o calcanhar sem girar o pé.","pista":"2/5 no máximo, em ritmo lento. Não force os dedos.","encerramento":"Volte com menos contato e troque de pé. Faça uma pausa."},"proxima":"05"},{"id":"M01-029","codigo":"29","modelo":"M01","categoria":"rosto","nivel":"inicial","titulo":"Testa em faixas","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Com mãos limpas, toque o meio da testa.","seg":45,"icone":"limpar"},{"ordem":2,"texto":"Leve os dedos para os lados, acima das sobrancelhas.","seg":75,"icone":"fora"},{"ordem":3,"texto":"Repita perto do cabelo e retire as mãos.","seg":60,"icone":"repetir"}],"avisos":["Evite olhos e garganta.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Com mãos limpas, toque o meio da testa.","pista":"1/5 no máximo, em ritmo lento. Evite olhos e garganta.","encerramento":"Repita perto do cabelo e retire as mãos. Faça uma pausa."},"proxima":"04"},{"id":"M01-030","codigo":"30","modelo":"M01","categoria":"cabeça","nivel":"inicial","titulo":"Raiz do cabelo","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Pergunte se pode tocar no cabelo seco.","seg":45,"icone":"perguntar"},{"ordem":2,"texto":"Pouse as polpas dos dedos no alto da cabeça.","seg":75,"icone":"apoio"},{"ordem":3,"texto":"Faça pequenas voltas sem puxar os fios.","seg":60,"icone":"circulo"}],"avisos":["Não puxe os fios.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Pergunte se pode tocar no cabelo seco.","pista":"1/5 no máximo, em ritmo lento. Não puxe os fios.","encerramento":"Faça pequenas voltas sem puxar os fios. Faça uma pausa."},"proxima":"32"},{"id":"M01-031","codigo":"31","modelo":"M01","categoria":"rosto","nivel":"inicial","titulo":"Bochechas em pétala","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Peça que a pessoa solte o maxilar.","seg":45,"icone":"perguntar"},{"ordem":2,"texto":"Deslize nas bochechas em curvas para fora.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Pare antes das orelhas e recue pelo ar.","seg":60,"icone":"soltar"}],"avisos":["Evite olhos e garganta.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Peça que a pessoa solte o maxilar.","pista":"1/5 no máximo, em ritmo lento. Evite olhos e garganta.","encerramento":"Pare antes das orelhas e recue pelo ar. Faça uma pausa."},"proxima":"04"},{"id":"M01-032","codigo":"32","modelo":"M01","categoria":"ombros","nivel":"inicial","titulo":"Despedida a dois","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Cubra os ombros com uma toalha leve.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Mantenha o contato por uma respiração tranquila.","seg":75,"icone":"apoio"},{"ordem":3,"texto":"Retire uma mão de cada vez e avise que acabou.","seg":60,"icone":"soltar"}],"avisos":["Evite a garganta e a coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Cubra os ombros com uma toalha leve.","pista":"2/5 no máximo, em ritmo lento. Evite a garganta e a coluna.","encerramento":"Retire uma mão de cada vez e avise que acabou. Faça uma pausa."},"proxima":"01"},{"id":"M04-033","codigo":"33","modelo":"M04","categoria":"mãos","nivel":"inicial","titulo":"Pausa no teclado","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"mesa com apoio","pressao":2,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Apoie um antebraço na mesa.","seg":30,"icone":"apoio"},{"ordem":2,"texto":"Com a outra mão, alise o dorso até os dedos.","seg":90,"icone":"deslizar"},{"ordem":3,"texto":"Abra e feche a mão sem força e troque.","seg":60,"icone":"fora"}],"avisos":["Não force as juntas.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço.","inicio":"Confira o próprio conforto. Apoie um antebraço na mesa.","pista":"2/5 no máximo, em ritmo lento. Não force as juntas.","encerramento":"Abra e feche a mão sem força e troque. Faça uma pausa."},"proxima":"34"},{"id":"M04-034","codigo":"34","modelo":"M04","categoria":"mãos","nivel":"inicial","titulo":"Centro da palma","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Vire a palma para cima no colo.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Faça uma espiral com três dedos da outra mão.","seg":75,"icone":"circulo"},{"ordem":3,"texto":"Abra a espiral até a borda e inverta as mãos.","seg":60,"icone":"circulo"}],"avisos":["Não force as juntas.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço.","inicio":"Confira o próprio conforto. Vire a palma para cima no colo.","pista":"2/5 no máximo, em ritmo lento. Não force as juntas.","encerramento":"Abra a espiral até a borda e inverta as mãos. Faça uma pausa."},"proxima":"35"},{"id":"M04-035","codigo":"35","modelo":"M04","categoria":"braços","nivel":"inicial","titulo":"Descanso do antebraço","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"sofá","pressao":2,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Apoie o braço no encosto do sofá.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Faça passadas curtas na parte macia com a palma.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Mude a posição do braço e repita sem torcer.","seg":60,"icone":"ajuste"}],"avisos":["Evite cotovelos e punhos.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço.","inicio":"Confira o próprio conforto. Apoie o braço no encosto do sofá.","pista":"2/5 no máximo, em ritmo lento. Evite cotovelos e punhos.","encerramento":"Mude a posição do braço e repita sem torcer. Faça uma pausa."},"proxima":"44"},{"id":"M04-036","codigo":"36","modelo":"M04","categoria":"ombros","nivel":"inicial","titulo":"Abraço cruzado","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Cruze os braços com as mãos nos ombros.","seg":45,"icone":"fora"},{"ordem":2,"texto":"Alise os braços até o meio, sem prender o ar.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Descruze e deixe as mãos no colo.","seg":60,"icone":"soltar"}],"avisos":["Evite a garganta e a coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço.","inicio":"Confira o próprio conforto. Cruze os braços com as mãos nos ombros.","pista":"2/5 no máximo, em ritmo lento. Evite a garganta e a coluna.","encerramento":"Descruze e deixe as mãos no colo. Faça uma pausa."},"proxima":"37"},{"id":"M04-037","codigo":"37","modelo":"M04","categoria":"ombros","nivel":"inicial","titulo":"Base do pescoço","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Apoie o cotovelo com a outra mão.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Pouse os dedos no alto do ombro longe da garganta.","seg":75,"icone":"apoio"},{"ordem":3,"texto":"Deslize para fora e mude de lado.","seg":60,"icone":"fora"}],"avisos":["Evite a garganta e a coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço.","inicio":"Confira o próprio conforto. Apoie o cotovelo com a outra mão.","pista":"2/5 no máximo, em ritmo lento. Evite a garganta e a coluna.","encerramento":"Deslize para fora e mude de lado. Faça uma pausa."},"proxima":"36"},{"id":"M04-038","codigo":"38","modelo":"M04","categoria":"rosto","nivel":"inicial","titulo":"Têmporas em pausa","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Apoie os cotovelos e limpe as mãos.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Com dois dedos faça círculos leves nas têmporas.","seg":75,"icone":"circulo"},{"ordem":3,"texto":"Reduza o círculo e afaste os dedos dos olhos.","seg":60,"icone":"circulo"}],"avisos":["Evite olhos e garganta.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço.","inicio":"Confira o próprio conforto. Apoie os cotovelos e limpe as mãos.","pista":"1/5 no máximo, em ritmo lento. Evite olhos e garganta.","encerramento":"Reduza o círculo e afaste os dedos dos olhos. Faça uma pausa."},"proxima":"43"},{"id":"M04-039","codigo":"39","modelo":"M04","categoria":"cabeça","nivel":"inicial","titulo":"Coroa leve","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Solte o cabelo e apoie as costas.","seg":45,"icone":"ajuste"},{"ordem":2,"texto":"Passe as pontas dos dedos do alto para os lados.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Levante os dedos antes de voltar.","seg":60,"icone":"soltar"}],"avisos":["Não puxe os fios.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço.","inicio":"Confira o próprio conforto. Solte o cabelo e apoie as costas.","pista":"1/5 no máximo, em ritmo lento. Não puxe os fios.","encerramento":"Levante os dedos antes de voltar. Faça uma pausa."},"proxima":"44"},{"id":"M04-040","codigo":"40","modelo":"M04","categoria":"pés","nivel":"inicial","titulo":"Depois dos sapatos","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Sente com o pé apoiado ao alcance das mãos.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Alise o peito do pé com dedos relaxados.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Seque o pé e calce o chinelo antes de levantar.","seg":60,"icone":"soltar"}],"avisos":["Não force os dedos.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço. Seque os pés antes de levantar.","inicio":"Confira o próprio conforto. Sente com o pé apoiado ao alcance das mãos.","pista":"2/5 no máximo, em ritmo lento. Não force os dedos.","encerramento":"Seque o pé e calce o chinelo antes de levantar. Faça uma pausa."},"proxima":"41"},{"id":"M04-041","codigo":"41","modelo":"M04","categoria":"pés","nivel":"inicial","titulo":"Sola em três partes","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Apoie o tornozelo sem dobrar o tronco.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Toque calcanhar, arco e base dos dedos em ordem.","seg":75,"icone":"alternar"},{"ordem":3,"texto":"Faça o caminho inverso e troque o pé.","seg":60,"icone":"repetir"}],"avisos":["Não force os dedos.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço. Seque os pés antes de levantar.","inicio":"Confira o próprio conforto. Apoie o tornozelo sem dobrar o tronco.","pista":"2/5 no máximo, em ritmo lento. Não force os dedos.","encerramento":"Faça o caminho inverso e troque o pé. Faça uma pausa."},"proxima":"40"},{"id":"M04-042","codigo":"42","modelo":"M04","categoria":"pernas","nivel":"inicial","titulo":"Pausa sentada","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Apoie os dois pés no piso.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Alise as coxas com as palmas em paralelo.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Faça uma pausa no meio e deixe as mãos paradas.","seg":60,"icone":"soltar"}],"avisos":["Evite joelhos e virilha.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço.","inicio":"Confira o próprio conforto. Apoie os dois pés no piso.","pista":"2/5 no máximo, em ritmo lento. Evite joelhos e virilha.","encerramento":"Faça uma pausa no meio e deixe as mãos paradas. Faça uma pausa."},"proxima":"44"},{"id":"M04-043","codigo":"43","modelo":"M04","categoria":"rosto","nivel":"inicial","titulo":"Linha da mandíbula","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Com mãos limpas, deixe os dentes separados.","seg":45,"icone":"limpar"},{"ordem":2,"texto":"Passe os dedos do queixo aos lados do rosto.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Pare antes da articulação e solte o maxilar.","seg":60,"icone":"soltar"}],"avisos":["Evite olhos e garganta.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço.","inicio":"Confira o próprio conforto. Com mãos limpas, deixe os dentes separados.","pista":"1/5 no máximo, em ritmo lento. Evite olhos e garganta.","encerramento":"Pare antes da articulação e solte o maxilar. Faça uma pausa."},"proxima":"38"},{"id":"M04-044","codigo":"44","modelo":"M04","categoria":"mãos","nivel":"inicial","titulo":"Fim do expediente","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"essencial","sequencia":[],"passos":[{"ordem":1,"texto":"Esfregue as palmas devagar até ficarem mornas.","seg":45,"icone":"alternar"},{"ordem":2,"texto":"Envolva os dedos da mão oposta sem torcer.","seg":75,"icone":"ajuste"},{"ordem":3,"texto":"Troque de mão e apoie as duas no colo.","seg":60,"icone":"alternar"}],"avisos":["Não force as juntas.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço.","inicio":"Confira o próprio conforto. Esfregue as palmas devagar até ficarem mornas.","pista":"2/5 no máximo, em ritmo lento. Não force as juntas.","encerramento":"Troque de mão e apoie as duas no colo. Faça uma pausa."},"proxima":"33"},{"id":"M05-045","codigo":"45","modelo":"M05","categoria":"dupla","nivel":"sequência","titulo":"Começo pelos ombros","subtitulo":"Roteiro por tempo","comando":"Siga os códigos na ordem.","modo":"casal","ambiente":"cama","pressao":2,"duracao":15,"poupa":false,"versao":"essencial","sequencia":["01","02","05"],"passos":[{"ordem":1,"texto":"01 · OMBROS TENSOS","seg":300,"icone":"carta"},{"ordem":2,"texto":"02 · COSTAS RÍGIDAS","seg":300,"icone":"carta"},{"ordem":3,"texto":"05 · PÉS CANSADOS","seg":300,"icone":"carta"}],"avisos":["Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Separe as cartas na ordem da frente.","inicio":"Para ir além dos dois minutos de improviso. “Posso começar assim?” 01 · OMBROS TENSOS","pista":"2/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Termine após 05 · PÉS CANSADOS. Faça uma pausa."},"proxima":""},{"id":"M05-046","codigo":"46","modelo":"M05","categoria":"dupla","nivel":"sequência","titulo":"Começo pelos pés","subtitulo":"Roteiro por tempo","comando":"Siga os códigos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":15,"poupa":true,"versao":"essencial","sequencia":["05","19","16"],"passos":[{"ordem":1,"texto":"05 · PÉS CANSADOS","seg":300,"icone":"carta"},{"ordem":2,"texto":"19 · Mãos em concha","seg":300,"icone":"carta"},{"ordem":3,"texto":"16 · Onda nos ombros","seg":300,"icone":"carta"}],"avisos":["Lave as mãos após tocar os pés.","Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Separe as cartas na ordem da frente. Lave as mãos após tocar os pés.","inicio":"“Posso começar assim?” 05 · PÉS CANSADOS","pista":"2/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Termine após 16 · Onda nos ombros. Faça uma pausa."},"proxima":""},{"id":"M05-047","codigo":"47","modelo":"M05","categoria":"solo","nivel":"sequência","titulo":"Pausa só para mim","subtitulo":"Roteiro por tempo","comando":"Siga os códigos na ordem.","modo":"autonomo","ambiente":"mesa com apoio","pressao":2,"duracao":15,"poupa":true,"versao":"essencial","sequencia":["33","36","38","39","44"],"passos":[{"ordem":1,"texto":"33 · Pausa no teclado","seg":180,"icone":"carta"},{"ordem":2,"texto":"36 · Abraço cruzado","seg":180,"icone":"carta"},{"ordem":3,"texto":"38 · Têmporas em pausa","seg":180,"icone":"carta"},{"ordem":4,"texto":"39 · Coroa leve","seg":180,"icone":"carta"},{"ordem":5,"texto":"44 · Fim do expediente","seg":180,"icone":"carta"}],"avisos":["Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Separe as cartas na ordem da frente.","inicio":"33 · Pausa no teclado","pista":"2/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Termine após 44 · Fim do expediente. Faça uma pausa."},"proxima":""},{"id":"M05-048","codigo":"48","modelo":"M05","categoria":"dupla","nivel":"sequência","titulo":"Braços na cama","subtitulo":"Roteiro por tempo","comando":"Siga os códigos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":20,"poupa":true,"versao":"essencial","sequencia":["06","17","18","19","21","20"],"passos":[{"ordem":1,"texto":"06 · Palma inteira","seg":180,"icone":"carta"},{"ordem":2,"texto":"17 · Caminho do braço","seg":180,"icone":"carta"},{"ordem":3,"texto":"18 · Duas faixas","seg":180,"icone":"carta"},{"ordem":4,"texto":"19 · Mãos em concha","seg":300,"icone":"carta"},{"ordem":5,"texto":"21 · Dedos um a um","seg":180,"icone":"carta"},{"ordem":6,"texto":"20 · Leque na palma","seg":180,"icone":"carta"}],"avisos":["Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Separe as cartas na ordem da frente.","inicio":"“Posso começar assim?” 06 · Palma inteira","pista":"2/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Termine após 20 · Leque na palma. Faça uma pausa."},"proxima":""},{"id":"M05-049","codigo":"49","modelo":"M05","categoria":"dupla","nivel":"sequência","titulo":"Noite no sofá","subtitulo":"Roteiro por tempo","comando":"Siga os códigos na ordem.","modo":"casal","ambiente":"sofá","pressao":2,"duracao":20,"poupa":true,"versao":"essencial","sequencia":["12","16","20","29","31","32"],"passos":[{"ordem":1,"texto":"12 · Ritmo combinado","seg":180,"icone":"carta"},{"ordem":2,"texto":"16 · Onda nos ombros","seg":300,"icone":"carta"},{"ordem":3,"texto":"20 · Leque na palma","seg":180,"icone":"carta"},{"ordem":4,"texto":"29 · Testa em faixas","seg":180,"icone":"carta"},{"ordem":5,"texto":"31 · Bochechas em pétala","seg":180,"icone":"carta"},{"ordem":6,"texto":"32 · Despedida a dois","seg":180,"icone":"carta"}],"avisos":["Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Separe as cartas na ordem da frente.","inicio":"Para ir além dos dois minutos de improviso. “Posso começar assim?” 12 · Ritmo combinado","pista":"2/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Termine após 32 · Despedida a dois. Faça uma pausa."},"proxima":""},{"id":"M05-050","codigo":"50","modelo":"M05","categoria":"dupla","nivel":"sequência","titulo":"Ritual em duas etapas","subtitulo":"Roteiro por tempo","comando":"Siga os códigos na ordem.","modo":"casal","ambiente":"cama","pressao":2,"duracao":45,"poupa":false,"versao":"essencial","sequencia":["01","02","03","24","18","20","21","04","30","31","27","05","32"],"passos":[{"ordem":1,"texto":"01 · OMBROS TENSOS","seg":300,"icone":"carta"},{"ordem":2,"texto":"02 · COSTAS RÍGIDAS","seg":300,"icone":"carta"},{"ordem":3,"texto":"03 · PESO NA LOMBAR","seg":180,"icone":"carta"},{"ordem":4,"texto":"24 · Faixa lateral","seg":180,"icone":"carta"},{"ordem":5,"texto":"18 · Duas faixas","seg":180,"icone":"carta"},{"ordem":6,"texto":"20 · Leque na palma","seg":180,"icone":"carta"},{"ordem":7,"texto":"21 · Dedos um a um","seg":180,"icone":"carta"},{"ordem":8,"texto":"04 · MENTE ACELERADA","seg":180,"icone":"carta"},{"ordem":9,"texto":"30 · Raiz do cabelo","seg":180,"icone":"carta"},{"ordem":10,"texto":"31 · Bochechas em pétala","seg":180,"icone":"carta"},{"ordem":11,"texto":"27 · Calcanhar acolhido","seg":180,"icone":"carta"},{"ordem":12,"texto":"05 · PÉS CANSADOS","seg":300,"icone":"carta"},{"ordem":13,"texto":"32 · Despedida a dois","seg":180,"icone":"carta"}],"avisos":["Lave as mãos após tocar os pés.","Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Separe as cartas na ordem da frente. Lave as mãos após tocar os pés.","inicio":"“Posso começar assim?” 01 · OMBROS TENSOS","pista":"2/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Termine após 32 · Despedida a dois. Faça uma pausa."},"proxima":""},{"id":"M03-051","codigo":"51","modelo":"M03","categoria":"mãos","nivel":"inicial","titulo":"Troca de papéis","subtitulo":"Prepare o ambiente","comando":"Ajuste antes de seguir.","modo":"casal","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Mostre na sua palma o toque que prefere.","seg":30,"icone":"deslizar"},{"ordem":2,"texto":"Convide a outra pessoa a repetir na sua mão.","seg":75,"icone":"perguntar"},{"ordem":3,"texto":"Invertam os papéis e comparem o conforto.","seg":75,"icone":"alternar"}],"avisos":["Confirme o conforto antes de trocar de papel.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Mostre na sua palma o toque que prefere.","pista":"1/5 no máximo, em ritmo lento. Confirme o conforto antes de trocar de papel.","encerramento":"Invertam os papéis e comparem o conforto. Faça uma pausa."},"proxima":"06"},{"id":"M03-052","codigo":"52","modelo":"M03","categoria":"ombros","nivel":"inicial","titulo":"Sinal sem palavras","subtitulo":"Prepare o ambiente","comando":"Ajuste antes de seguir.","modo":"casal","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Combinem um gesto para parar.","seg":45,"icone":"perguntar"},{"ordem":2,"texto":"Pouse a palma sobre o ombro e ensaiem o gesto.","seg":75,"icone":"apoio"},{"ordem":3,"texto":"Ao sinal, retire as mãos sem esperar.","seg":60,"icone":"soltar"}],"avisos":["Evite a garganta e a coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Combinem um gesto para parar.","pista":"1/5 no máximo, em ritmo lento. Evite a garganta e a coluna.","encerramento":"Ao sinal, retire as mãos sem esperar. Faça uma pausa."},"proxima":"01"},{"id":"M03-053","codigo":"53","modelo":"M03","categoria":"costas","nivel":"inicial","titulo":"Apoio de lado","subtitulo":"Prepare o ambiente","comando":"Ajuste antes de seguir.","modo":"casal","ambiente":"cama","pressao":1,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Deite a pessoa de lado com o braço apoiado.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Ajuste o travesseiro até o pescoço ficar alinhado.","seg":75,"icone":"ajuste"},{"ordem":3,"texto":"Teste o alcance das costas sem se inclinar.","seg":60,"icone":"apoio"}],"avisos":["Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Deite a pessoa de lado com o braço apoiado.","pista":"1/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Teste o alcance das costas sem se inclinar. Faça uma pausa."},"proxima":"02"},{"id":"M03-054","codigo":"54","modelo":"M03","categoria":"pés","nivel":"inicial","titulo":"Toalha dobrada","subtitulo":"Prepare o ambiente","comando":"Ajuste antes de seguir.","modo":"casal","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Dobre uma toalha e apoie os calcanhares.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Confira se os pés ficam soltos.","seg":75,"icone":"apoio"},{"ordem":3,"texto":"Desfaça uma dobra se houver incômodo.","seg":60,"icone":"ajuste"}],"avisos":["Não force os dedos.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa. Seque os pés antes de levantar.","inicio":"“Posso começar assim?” Dobre uma toalha e apoie os calcanhares.","pista":"1/5 no máximo, em ritmo lento. Não force os dedos.","encerramento":"Desfaça uma dobra se houver incômodo. Faça uma pausa."},"proxima":"05"},{"id":"M03-055","codigo":"55","modelo":"M03","categoria":"braços","nivel":"inicial","titulo":"Sem deslizar demais","subtitulo":"Prepare o ambiente","comando":"Ajuste antes de seguir.","modo":"casal","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Apoie o braço sobre uma toalha.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Experimente uma passagem com a palma seca.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Se houver atrito, opte por contato parado.","seg":60,"icone":"ajuste"}],"avisos":["Evite cotovelos e punhos.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Apoie o braço sobre uma toalha.","pista":"1/5 no máximo, em ritmo lento. Evite cotovelos e punhos.","encerramento":"Se houver atrito, opte por contato parado. Faça uma pausa."},"proxima":"10"},{"id":"M02-056","codigo":"56","modelo":"M02","categoria":"mãos","nivel":"inicial","titulo":"Contato em revezamento","subtitulo":"Poupe as mãos","comando":"Teste sem forçar o polegar.","modo":"casal","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Pouse uma palma sobre a mão da pessoa.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Encoste a segunda antes de retirar a primeira.","seg":75,"icone":"apoio"},{"ordem":3,"texto":"Reveze sem apoiar o peso do corpo.","seg":60,"icone":"alternar"}],"avisos":["Não force as juntas.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Pouse uma palma sobre a mão da pessoa.","pista":"1/5 no máximo, em ritmo lento. Não force as juntas.","encerramento":"Reveze sem apoiar o peso do corpo. Faça uma pausa."},"proxima":"06"},{"id":"M02-057","codigo":"57","modelo":"M02","categoria":"braços","nivel":"inicial","titulo":"Gesto com o corpo","subtitulo":"Poupe as mãos","comando":"Teste sem forçar o polegar.","modo":"casal","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Mantenha os dedos juntos sobre o braço.","seg":45,"icone":"fora"},{"ordem":2,"texto":"Desloque o peso entre os pés sem empurrar.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Confira se o punho acompanhou o antebraço.","seg":60,"icone":"ajuste"}],"avisos":["Evite cotovelos e punhos.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Mantenha os dedos juntos sobre o braço.","pista":"1/5 no máximo, em ritmo lento. Evite cotovelos e punhos.","encerramento":"Confira se o punho acompanhou o antebraço. Faça uma pausa."},"proxima":"10"},{"id":"M03-058","codigo":"58","modelo":"M03","categoria":"ombros","nivel":"inicial","titulo":"Um lado por vez","subtitulo":"Prepare o ambiente","comando":"Ajuste antes de seguir.","modo":"casal","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Sente ao lado do ombro mais próximo.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Apoie o antebraço livre no colo.","seg":75,"icone":"apoio"},{"ordem":3,"texto":"Troque de assento antes de mudar de ombro.","seg":60,"icone":"alternar"}],"avisos":["Evite a garganta e a coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Sente ao lado do ombro mais próximo.","pista":"1/5 no máximo, em ritmo lento. Evite a garganta e a coluna.","encerramento":"Troque de assento antes de mudar de ombro. Faça uma pausa."},"proxima":"01"},{"id":"M02-059","codigo":"59","modelo":"M02","categoria":"mãos","nivel":"inicial","titulo":"Dedos em bloco","subtitulo":"Poupe as mãos","comando":"Teste sem forçar o polegar.","modo":"casal","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Encoste três dedos juntos na palma aberta.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Trace uma linha curta mantendo o polegar livre.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Se os dedos cansarem, use a palma inteira.","seg":60,"icone":"ajuste"}],"avisos":["Não force as juntas.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Encoste três dedos juntos na palma aberta.","pista":"1/5 no máximo, em ritmo lento. Não force as juntas.","encerramento":"Se os dedos cansarem, use a palma inteira. Faça uma pausa."},"proxima":"06"},{"id":"M02-060","codigo":"60","modelo":"M02","categoria":"costas","nivel":"inicial","titulo":"Alcance curto","subtitulo":"Poupe as mãos","comando":"Teste sem forçar o polegar.","modo":"casal","ambiente":"cama","pressao":1,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Escolha um trecho das costas perto de você.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Cubra apenas a distância de uma palma.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Reposicione o corpo antes de seguir.","seg":60,"icone":"ajuste"}],"avisos":["Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Escolha um trecho das costas perto de você.","pista":"1/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Reposicione o corpo antes de seguir. Faça uma pausa."},"proxima":"02"},{"id":"M01-061","codigo":"61","modelo":"M01","categoria":"mãos","nivel":"inicial","titulo":"Trilha no dorso","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Apoie os dedos da pessoa numa toalha.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Passe entre as linhas dos dedos sem cavar.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Pare antes das juntas e recomece ao lado.","seg":60,"icone":"soltar"}],"avisos":["Não force as juntas.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Apoie os dedos da pessoa numa toalha.","pista":"2/5 no máximo, em ritmo lento. Não force as juntas.","encerramento":"Pare antes das juntas e recomece ao lado. Faça uma pausa."},"proxima":"62"},{"id":"M01-062","codigo":"62","modelo":"M01","categoria":"mãos","nivel":"inicial","titulo":"Borda da palma","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Deixe a mão de lado, com o mínimo para baixo.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Alise a borda macia junto ao dedo mínimo.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Vire a palma para cima e conclua no centro.","seg":60,"icone":"alternar"}],"avisos":["Não force as juntas.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Deixe a mão de lado, com o mínimo para baixo.","pista":"2/5 no máximo, em ritmo lento. Não force as juntas.","encerramento":"Vire a palma para cima e conclua no centro. Faça uma pausa."},"proxima":"63"},{"id":"M01-063","codigo":"63","modelo":"M01","categoria":"braços","nivel":"inicial","titulo":"Volta em meia-lua","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Apoie o braço com a palma para cima.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Faça meias-luas no meio do antebraço.","seg":75,"icone":"circulo"},{"ordem":3,"texto":"Pare e inverta a curva sem girar o braço.","seg":60,"icone":"alternar"}],"avisos":["Evite cotovelos e punhos.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Apoie o braço com a palma para cima.","pista":"2/5 no máximo, em ritmo lento. Evite cotovelos e punhos.","encerramento":"Pare e inverta a curva sem girar o braço. Faça uma pausa."},"proxima":"64"},{"id":"M01-064","codigo":"64","modelo":"M01","categoria":"braços","nivel":"inicial","titulo":"Manga de toque","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Envolva o meio do braço sem fechar os dedos.","seg":45,"icone":"ajuste"},{"ordem":2,"texto":"Abra as mãos em direções opostas.","seg":75,"icone":"fora"},{"ordem":3,"texto":"Retire antes das articulações e volte ao meio.","seg":60,"icone":"soltar"}],"avisos":["Evite cotovelos e punhos.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Envolva o meio do braço sem fechar os dedos.","pista":"2/5 no máximo, em ritmo lento. Evite cotovelos e punhos.","encerramento":"Retire antes das articulações e volte ao meio. Faça uma pausa."},"proxima":"65"},{"id":"M01-065","codigo":"65","modelo":"M01","categoria":"ombros","nivel":"inicial","titulo":"Pausa na curva","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Comece no alto do ombro sobre a roupa.","seg":45,"icone":"deslizar"},{"ordem":2,"texto":"Contorne o ombro até o início do braço.","seg":75,"icone":"circulo"},{"ordem":3,"texto":"Pause na parte macia e solte.","seg":60,"icone":"soltar"}],"avisos":["Evite a garganta e a coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Comece no alto do ombro sobre a roupa.","pista":"2/5 no máximo, em ritmo lento. Evite a garganta e a coluna.","encerramento":"Pause na parte macia e solte. Faça uma pausa."},"proxima":"01"},{"id":"M01-066","codigo":"66","modelo":"M01","categoria":"costas","nivel":"inicial","titulo":"Arcos paralelos","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama","pressao":2,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Pouse as mãos nas laterais das costas.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Desenhe dois arcos para fora ao mesmo tempo.","seg":75,"icone":"circulo"},{"ordem":3,"texto":"Levante as palmas e volte ao início.","seg":60,"icone":"soltar"}],"avisos":["Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Pouse as mãos nas laterais das costas.","pista":"2/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Levante as palmas e volte ao início. Faça uma pausa."},"proxima":"02"},{"id":"M01-067","codigo":"67","modelo":"M01","categoria":"costas","nivel":"inicial","titulo":"Escada de palmas","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama","pressao":2,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Comece ao lado da coluna abaixo do ombro.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Alterne as palmas em pequenos apoios até a cintura.","seg":75,"icone":"alternar"},{"ordem":3,"texto":"Volte pelo mesmo lado com uma passagem leve.","seg":60,"icone":"apoio"}],"avisos":["Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Comece ao lado da coluna abaixo do ombro.","pista":"2/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Volte pelo mesmo lado com uma passagem leve. Faça uma pausa."},"proxima":"02"},{"id":"M01-068","codigo":"68","modelo":"M01","categoria":"lombar","nivel":"inicial","titulo":"Leque na cintura","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama","pressao":2,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Apoie uma palma na lateral da cintura.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Abra três caminhos curtos para fora.","seg":75,"icone":"fora"},{"ordem":3,"texto":"Retire a mão entre os caminhos.","seg":60,"icone":"soltar"}],"avisos":["Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Apoie uma palma na lateral da cintura.","pista":"2/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Retire a mão entre os caminhos. Faça uma pausa."},"proxima":"03"},{"id":"M01-069","codigo":"69","modelo":"M01","categoria":"pernas","nivel":"inicial","titulo":"Palmas alternadas","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Apoie uma mão no meio de cada coxa.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Deslize uma palma enquanto a outra repousa.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Troque o movimento e termine em paralelo.","seg":60,"icone":"alternar"}],"avisos":["Evite joelhos e virilha.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Apoie uma mão no meio de cada coxa.","pista":"2/5 no máximo, em ritmo lento. Evite joelhos e virilha.","encerramento":"Troque o movimento e termine em paralelo. Faça uma pausa."},"proxima":"25"},{"id":"M01-070","codigo":"70","modelo":"M01","categoria":"pés","nivel":"inicial","titulo":"Base dos dedos","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Apoie o pé com a sola voltada para você.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Alise a faixa abaixo dos dedos de lado a lado.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Solte a faixa e cubra o pé com a toalha.","seg":60,"icone":"soltar"}],"avisos":["Não force os dedos.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa. Seque os pés antes de levantar.","inicio":"“Posso começar assim?” Apoie o pé com a sola voltada para você.","pista":"2/5 no máximo, em ritmo lento. Não force os dedos.","encerramento":"Solte a faixa e cubra o pé com a toalha. Faça uma pausa."},"proxima":"05"},{"id":"M01-071","codigo":"71","modelo":"M01","categoria":"pés","nivel":"inicial","titulo":"Laterais do pé","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Encoste as mãos abertas nas laterais do pé.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Acompanhe as bordas até a frente sem espremer.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Solte antes dos dedos e repita no outro pé.","seg":60,"icone":"soltar"}],"avisos":["Não force os dedos.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa. Seque os pés antes de levantar.","inicio":"“Posso começar assim?” Encoste as mãos abertas nas laterais do pé.","pista":"2/5 no máximo, em ritmo lento. Não force os dedos.","encerramento":"Solte antes dos dedos e repita no outro pé. Faça uma pausa."},"proxima":"05"},{"id":"M01-072","codigo":"72","modelo":"M01","categoria":"rosto","nivel":"inicial","titulo":"Contorno da testa","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Higienize as mãos e deixe o cabelo livre.","seg":45,"icone":"limpar"},{"ordem":2,"texto":"Trace um arco junto à raiz do cabelo.","seg":75,"icone":"circulo"},{"ordem":3,"texto":"Termine com as pontas dos dedos nas laterais.","seg":60,"icone":"apoio"}],"avisos":["Evite olhos e garganta.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Higienize as mãos e deixe o cabelo livre.","pista":"1/5 no máximo, em ritmo lento. Evite olhos e garganta.","encerramento":"Termine com as pontas dos dedos nas laterais. Faça uma pausa."},"proxima":"04"},{"id":"M01-073","codigo":"73","modelo":"M01","categoria":"rosto","nivel":"inicial","titulo":"Queixo em repouso","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Peça para manter a cabeça apoiada.","seg":45,"icone":"perguntar"},{"ordem":2,"texto":"Toque o centro do queixo sem levantar o rosto.","seg":75,"icone":"apoio"},{"ordem":3,"texto":"Alterne deslizes curtos para cada lado.","seg":60,"icone":"alternar"}],"avisos":["Evite olhos e garganta.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Peça para manter a cabeça apoiada.","pista":"1/5 no máximo, em ritmo lento. Evite olhos e garganta.","encerramento":"Alterne deslizes curtos para cada lado. Faça uma pausa."},"proxima":"04"},{"id":"M01-074","codigo":"74","modelo":"M01","categoria":"cabeça","nivel":"inicial","titulo":"Acima das orelhas","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Afaste os fios com os dedos abertos.","seg":45,"icone":"fora"},{"ordem":2,"texto":"Toque o couro cabeludo acima das orelhas.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Suba em pequenos apoios até o topo.","seg":60,"icone":"circulo"}],"avisos":["Não puxe os fios.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Afaste os fios com os dedos abertos.","pista":"1/5 no máximo, em ritmo lento. Não puxe os fios.","encerramento":"Suba em pequenos apoios até o topo. Faça uma pausa."},"proxima":"30"},{"id":"M01-075","codigo":"75","modelo":"M01","categoria":"cabeça","nivel":"inicial","titulo":"Caminhos no cabelo","subtitulo":"Toque a dois","comando":"Faça os gestos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Separe os fios com delicadeza.","seg":45,"icone":"ajuste"},{"ordem":2,"texto":"Toque a risca do cabelo em três pontos.","seg":75,"icone":"apoio"},{"ordem":3,"texto":"Mude a risca e repita sem arrastar.","seg":60,"icone":"deslizar"}],"avisos":["Não puxe os fios.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Peça permissão e combine um sinal de pausa.","inicio":"“Posso começar assim?” Separe os fios com delicadeza.","pista":"1/5 no máximo, em ritmo lento. Não puxe os fios.","encerramento":"Mude a risca e repita sem arrastar. Faça uma pausa."},"proxima":"30"},{"id":"M04-076","codigo":"76","modelo":"M04","categoria":"rosto","nivel":"inicial","titulo":"Manhã tranquila","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"cama ou sofá","pressao":1,"duracao":4,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Lave as mãos e sente com o rosto relaxado.","seg":60,"icone":"limpar"},{"ordem":2,"texto":"Passe as palmas pelas bochechas de baixo para cima.","seg":120,"icone":"deslizar"},{"ordem":3,"texto":"Pare abaixo dos olhos e afaste as mãos.","seg":60,"icone":"soltar"}],"avisos":["Evite olhos e garganta.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço.","inicio":"Confira o próprio conforto. Lave as mãos e sente com o rosto relaxado.","pista":"1/5 no máximo, em ritmo lento. Evite olhos e garganta.","encerramento":"Pare abaixo dos olhos e afaste as mãos. Faça uma pausa."},"proxima":"38"},{"id":"M04-077","codigo":"77","modelo":"M04","categoria":"rosto","nivel":"inicial","titulo":"Testa em leque","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"cama ou sofá","pressao":1,"duracao":5,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Encoste os dedos no centro da testa.","seg":60,"icone":"apoio"},{"ordem":2,"texto":"Abra as duas mãos na direção das têmporas.","seg":180,"icone":"fora"},{"ordem":3,"texto":"Volte pelo ar e repita mais devagar.","seg":60,"icone":"repetir"}],"avisos":["Evite olhos e garganta.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço.","inicio":"Confira o próprio conforto. Encoste os dedos no centro da testa.","pista":"1/5 no máximo, em ritmo lento. Evite olhos e garganta.","encerramento":"Volte pelo ar e repita mais devagar. Faça uma pausa."},"proxima":"38"},{"id":"M04-078","codigo":"78","modelo":"M04","categoria":"cabeça","nivel":"inicial","titulo":"Pausa sem presilhas","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Retire os acessórios do cabelo.","seg":45,"icone":"ajuste"},{"ordem":2,"texto":"Apoie os dedos onde o cabelo estava preso.","seg":75,"icone":"apoio"},{"ordem":3,"texto":"Movimente a pele de leve sem esfregar os fios.","seg":60,"icone":"circulo"}],"avisos":["Não puxe os fios.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço.","inicio":"Confira o próprio conforto. Retire os acessórios do cabelo.","pista":"1/5 no máximo, em ritmo lento. Não puxe os fios.","encerramento":"Movimente a pele de leve sem esfregar os fios. Faça uma pausa."},"proxima":"39"},{"id":"M04-079","codigo":"79","modelo":"M04","categoria":"cabeça","nivel":"inicial","titulo":"Pente de dedos","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"cama ou sofá","pressao":1,"duracao":5,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Abra os dedos como um pente.","seg":60,"icone":"fora"},{"ordem":2,"texto":"Atravesse os fios soltos do alto para trás.","seg":180,"icone":"deslizar"},{"ordem":3,"texto":"Ao achar um nó, levante a mão sem puxar.","seg":60,"icone":"soltar"}],"avisos":["Não puxe os fios.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço.","inicio":"Confira o próprio conforto. Abra os dedos como um pente.","pista":"1/5 no máximo, em ritmo lento. Não puxe os fios.","encerramento":"Ao achar um nó, levante a mão sem puxar. Faça uma pausa."},"proxima":"39"},{"id":"M04-080","codigo":"80","modelo":"M04","categoria":"pés","nivel":"inicial","titulo":"Pé sobre a toalha","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Estenda uma toalha no piso e sente.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Deslize a sola sobre o tecido sem apoiar peso.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Pare com o pé inteiro no chão e troque.","seg":60,"icone":"soltar"}],"avisos":["Não force os dedos.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço. Seque os pés antes de levantar.","inicio":"Confira o próprio conforto. Estenda uma toalha no piso e sente.","pista":"2/5 no máximo, em ritmo lento. Não force os dedos.","encerramento":"Pare com o pé inteiro no chão e troque. Faça uma pausa."},"proxima":"40"},{"id":"M04-081","codigo":"81","modelo":"M04","categoria":"pés","nivel":"inicial","titulo":"Dedos em descanso","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Apoie o pé no colo se for confortável.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Envolva a frente do pé com uma mão.","seg":75,"icone":"ajuste"},{"ordem":3,"texto":"Solte a mão e mova os dedos por conta própria.","seg":60,"icone":"soltar"}],"avisos":["Não force os dedos.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço. Seque os pés antes de levantar.","inicio":"Confira o próprio conforto. Apoie o pé no colo se for confortável.","pista":"2/5 no máximo, em ritmo lento. Não force os dedos.","encerramento":"Solte a mão e mova os dedos por conta própria. Faça uma pausa."},"proxima":"40"},{"id":"M04-082","codigo":"82","modelo":"M04","categoria":"pés","nivel":"inicial","titulo":"Calcanhar nas mãos","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"cama ou sofá","pressao":2,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Sente e alcance o pé sem curvar as costas.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Alise as laterais do calcanhar com as duas mãos.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Devolva o pé ao piso com apoio.","seg":60,"icone":"apoio"}],"avisos":["Não force os dedos.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço. Seque os pés antes de levantar.","inicio":"Confira o próprio conforto. Sente e alcance o pé sem curvar as costas.","pista":"2/5 no máximo, em ritmo lento. Não force os dedos.","encerramento":"Devolva o pé ao piso com apoio. Faça uma pausa."},"proxima":"40"},{"id":"M04-083","codigo":"83","modelo":"M04","categoria":"mãos","nivel":"inicial","titulo":"Uma mão aquece a outra","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"cama ou sofá","pressao":2,"duracao":5,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Coloque uma palma sobre o dorso oposto.","seg":60,"icone":"apoio"},{"ordem":2,"texto":"Deslize até as pontas e volte pela palma.","seg":180,"icone":"deslizar"},{"ordem":3,"texto":"Inverta as mãos e desacelere.","seg":60,"icone":"alternar"}],"avisos":["Não force as juntas.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço.","inicio":"Confira o próprio conforto. Coloque uma palma sobre o dorso oposto.","pista":"2/5 no máximo, em ritmo lento. Não force as juntas.","encerramento":"Inverta as mãos e desacelere. Faça uma pausa."},"proxima":"84"},{"id":"M04-084","codigo":"84","modelo":"M04","categoria":"mãos","nivel":"inicial","titulo":"Pontas em pausa","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"cama ou sofá","pressao":2,"duracao":5,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Junte as pontas dos dedos das duas mãos.","seg":60,"icone":"ajuste"},{"ordem":2,"texto":"Faça pequenos círculos sem empurrar as juntas.","seg":180,"icone":"circulo"},{"ordem":3,"texto":"Separe os dedos aos poucos, um par por vez.","seg":60,"icone":"soltar"}],"avisos":["Não force as juntas.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço.","inicio":"Confira o próprio conforto. Junte as pontas dos dedos das duas mãos.","pista":"2/5 no máximo, em ritmo lento. Não force as juntas.","encerramento":"Separe os dedos aos poucos, um par por vez. Faça uma pausa."},"proxima":"85"},{"id":"M04-085","codigo":"85","modelo":"M04","categoria":"braços","nivel":"inicial","titulo":"Dois sentidos","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"cama ou sofá","pressao":2,"duracao":5,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Apoie o antebraço na coxa.","seg":60,"icone":"apoio"},{"ordem":2,"texto":"Alise o centro para cima e a lateral para baixo.","seg":180,"icone":"deslizar"},{"ordem":3,"texto":"Vire a palma, repita e mude de braço.","seg":60,"icone":"alternar"}],"avisos":["Evite cotovelos e punhos.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço.","inicio":"Confira o próprio conforto. Apoie o antebraço na coxa.","pista":"2/5 no máximo, em ritmo lento. Evite cotovelos e punhos.","encerramento":"Vire a palma, repita e mude de braço. Faça uma pausa."},"proxima":"35"},{"id":"M04-086","codigo":"86","modelo":"M04","categoria":"ombros","nivel":"inicial","titulo":"Do ombro ao colo","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"cama ou sofá","pressao":2,"duracao":5,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Leve a mão direita ao ombro esquerdo.","seg":60,"icone":"apoio"},{"ordem":2,"texto":"Passe pelo lado de fora do braço até o meio.","seg":180,"icone":"deslizar"},{"ordem":3,"texto":"Deixe a mão cair no colo e troque.","seg":60,"icone":"soltar"}],"avisos":["Evite a garganta e a coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço.","inicio":"Confira o próprio conforto. Leve a mão direita ao ombro esquerdo.","pista":"2/5 no máximo, em ritmo lento. Evite a garganta e a coluna.","encerramento":"Deixe a mão cair no colo e troque. Faça uma pausa."},"proxima":"36"},{"id":"M04-087","codigo":"87","modelo":"M04","categoria":"pernas","nivel":"inicial","titulo":"Círculos no colo","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"cama ou sofá","pressao":2,"duracao":5,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Sente com os joelhos soltos.","seg":60,"icone":"apoio"},{"ordem":2,"texto":"Faça um círculo em cada coxa ao mesmo tempo.","seg":180,"icone":"circulo"},{"ordem":3,"texto":"Inverta o sentido e termine com as mãos quietas.","seg":60,"icone":"alternar"}],"avisos":["Evite joelhos e virilha.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço.","inicio":"Confira o próprio conforto. Sente com os joelhos soltos.","pista":"2/5 no máximo, em ritmo lento. Evite joelhos e virilha.","encerramento":"Inverta o sentido e termine com as mãos quietas. Faça uma pausa."},"proxima":"42"},{"id":"M04-088","codigo":"88","modelo":"M04","categoria":"rosto","nivel":"inicial","titulo":"Pausa do sorriso","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"cama ou sofá","pressao":1,"duracao":5,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Deixe a mandíbula solta e higienize as mãos.","seg":60,"icone":"ajuste"},{"ordem":2,"texto":"Toque as bochechas ao lado do sorriso.","seg":180,"icone":"alternar"},{"ordem":3,"texto":"Faça voltas mínimas e retire os dedos.","seg":60,"icone":"circulo"}],"avisos":["Evite olhos e garganta.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço.","inicio":"Confira o próprio conforto. Deixe a mandíbula solta e higienize as mãos.","pista":"1/5 no máximo, em ritmo lento. Evite olhos e garganta.","encerramento":"Faça voltas mínimas e retire os dedos. Faça uma pausa."},"proxima":"38"},{"id":"M04-089","codigo":"89","modelo":"M04","categoria":"cabeça","nivel":"inicial","titulo":"Do topo à frente","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"cama ou sofá","pressao":1,"duracao":3,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Pouse as mãos no alto da cabeça.","seg":45,"icone":"apoio"},{"ordem":2,"texto":"Caminhe com os dedos até a linha do cabelo.","seg":75,"icone":"deslizar"},{"ordem":3,"texto":"Alise a testa para os lados com as mãos limpas.","seg":60,"icone":"fora"}],"avisos":["Não puxe os fios.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço.","inicio":"Confira o próprio conforto. Pouse as mãos no alto da cabeça.","pista":"1/5 no máximo, em ritmo lento. Não puxe os fios.","encerramento":"Alise a testa para os lados com as mãos limpas. Faça uma pausa."},"proxima":"39"},{"id":"M04-090","codigo":"90","modelo":"M04","categoria":"mãos","nivel":"inicial","titulo":"Toalha no colo","subtitulo":"Pausa solo","comando":"Faça em você, sem forçar.","modo":"autonomo","ambiente":"cama ou sofá","pressao":2,"duracao":5,"poupa":true,"versao":"completa","sequencia":[],"passos":[{"ordem":1,"texto":"Dobre uma toalha macia no colo.","seg":60,"icone":"apoio"},{"ordem":2,"texto":"Passe as palmas pelo tecido em sentidos opostos.","seg":180,"icone":"alternar"},{"ordem":3,"texto":"Vire as mãos e descanse o dorso no tecido.","seg":60,"icone":"apoio"}],"avisos":["Não force as juntas.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Sente com apoio e alcance sem esforço.","inicio":"Confira o próprio conforto. Dobre uma toalha macia no colo.","pista":"2/5 no máximo, em ritmo lento. Não force as juntas.","encerramento":"Vire as mãos e descanse o dorso no tecido. Faça uma pausa."},"proxima":"33"},{"id":"M05-091","codigo":"91","modelo":"M05","categoria":"dupla","nivel":"sequência","titulo":"Depois da caminhada","subtitulo":"Roteiro por tempo","comando":"Siga os códigos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":15,"poupa":true,"versao":"completa","sequencia":["54","70","71","27","28"],"passos":[{"ordem":1,"texto":"54 · Toalha dobrada","seg":180,"icone":"carta"},{"ordem":2,"texto":"70 · Base dos dedos","seg":180,"icone":"carta"},{"ordem":3,"texto":"71 · Laterais do pé","seg":180,"icone":"carta"},{"ordem":4,"texto":"27 · Calcanhar acolhido","seg":180,"icone":"carta"},{"ordem":5,"texto":"28 · Arco do pé","seg":180,"icone":"carta"}],"avisos":["Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Separe as cartas na ordem da frente.","inicio":"“Posso começar assim?” 54 · Toalha dobrada","pista":"2/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Termine após 28 · Arco do pé. Faça uma pausa."},"proxima":""},{"id":"M05-092","codigo":"92","modelo":"M05","categoria":"dupla","nivel":"sequência","titulo":"Massagem sem creme","subtitulo":"Roteiro por tempo","comando":"Siga os códigos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":15,"poupa":true,"versao":"completa","sequencia":["15","66","67","23","32"],"passos":[{"ordem":1,"texto":"15 · Contato sobre tecido","seg":180,"icone":"carta"},{"ordem":2,"texto":"66 · Arcos paralelos","seg":180,"icone":"carta"},{"ordem":3,"texto":"67 · Escada de palmas","seg":180,"icone":"carta"},{"ordem":4,"texto":"23 · Círculos nas costas","seg":180,"icone":"carta"},{"ordem":5,"texto":"32 · Despedida a dois","seg":180,"icone":"carta"}],"avisos":["Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Separe as cartas na ordem da frente.","inicio":"“Posso começar assim?” 15 · Contato sobre tecido","pista":"2/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Termine após 32 · Despedida a dois. Faça uma pausa."},"proxima":""},{"id":"M05-093","codigo":"93","modelo":"M05","categoria":"dupla","nivel":"sequência","titulo":"Mãos a dois","subtitulo":"Roteiro por tempo","comando":"Siga os códigos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":2,"duracao":15,"poupa":true,"versao":"completa","sequencia":["51","56","59","61","62"],"passos":[{"ordem":1,"texto":"51 · Troca de papéis","seg":180,"icone":"carta"},{"ordem":2,"texto":"56 · Contato em revezamento","seg":180,"icone":"carta"},{"ordem":3,"texto":"59 · Dedos em bloco","seg":180,"icone":"carta"},{"ordem":4,"texto":"61 · Trilha no dorso","seg":180,"icone":"carta"},{"ordem":5,"texto":"62 · Borda da palma","seg":180,"icone":"carta"}],"avisos":["Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Separe as cartas na ordem da frente.","inicio":"“Posso começar assim?” 51 · Troca de papéis","pista":"2/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Termine após 62 · Borda da palma. Faça uma pausa."},"proxima":""},{"id":"M05-094","codigo":"94","modelo":"M05","categoria":"dupla","nivel":"sequência","titulo":"Do rosto ao cabelo","subtitulo":"Roteiro por tempo","comando":"Siga os códigos na ordem.","modo":"casal","ambiente":"cama ou sofá","pressao":1,"duracao":15,"poupa":true,"versao":"completa","sequencia":["04","72","73","74","75"],"passos":[{"ordem":1,"texto":"04 · MENTE ACELERADA","seg":180,"icone":"carta"},{"ordem":2,"texto":"72 · Contorno da testa","seg":180,"icone":"carta"},{"ordem":3,"texto":"73 · Queixo em repouso","seg":180,"icone":"carta"},{"ordem":4,"texto":"74 · Acima das orelhas","seg":180,"icone":"carta"},{"ordem":5,"texto":"75 · Caminhos no cabelo","seg":180,"icone":"carta"}],"avisos":["Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Separe as cartas na ordem da frente.","inicio":"“Posso começar assim?” 04 · MENTE ACELERADA","pista":"1/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Termine após 75 · Caminhos no cabelo. Faça uma pausa."},"proxima":""},{"id":"M05-095","codigo":"95","modelo":"M05","categoria":"dupla","nivel":"sequência","titulo":"No sofá a dois","subtitulo":"Roteiro por tempo","comando":"Siga os códigos na ordem.","modo":"casal","ambiente":"sofá","pressao":2,"duracao":20,"poupa":true,"versao":"completa","sequencia":["58","65","64","63","19","62"],"passos":[{"ordem":1,"texto":"58 · Um lado por vez","seg":180,"icone":"carta"},{"ordem":2,"texto":"65 · Pausa na curva","seg":180,"icone":"carta"},{"ordem":3,"texto":"64 · Manga de toque","seg":180,"icone":"carta"},{"ordem":4,"texto":"63 · Volta em meia-lua","seg":180,"icone":"carta"},{"ordem":5,"texto":"19 · Mãos em concha","seg":300,"icone":"carta"},{"ordem":6,"texto":"62 · Borda da palma","seg":180,"icone":"carta"}],"avisos":["Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Separe as cartas na ordem da frente.","inicio":"“Posso começar assim?” 58 · Um lado por vez","pista":"2/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Termine após 62 · Borda da palma. Faça uma pausa."},"proxima":""},{"id":"M05-096","codigo":"96","modelo":"M05","categoria":"solo","nivel":"sequência","titulo":"Antes de sair","subtitulo":"Roteiro por tempo","comando":"Siga os códigos na ordem.","modo":"autonomo","ambiente":"cama ou sofá","pressao":2,"duracao":20,"poupa":true,"versao":"completa","sequencia":["76","77","80","82","90"],"passos":[{"ordem":1,"texto":"76 · Manhã tranquila","seg":240,"icone":"carta"},{"ordem":2,"texto":"77 · Testa em leque","seg":300,"icone":"carta"},{"ordem":3,"texto":"80 · Pé sobre a toalha","seg":180,"icone":"carta"},{"ordem":4,"texto":"82 · Calcanhar nas mãos","seg":180,"icone":"carta"},{"ordem":5,"texto":"90 · Toalha no colo","seg":300,"icone":"carta"}],"avisos":["Lave as mãos após tocar os pés.","Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Separe as cartas na ordem da frente. Lave as mãos após tocar os pés.","inicio":"76 · Manhã tranquila","pista":"2/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Termine após 90 · Toalha no colo. Faça uma pausa."},"proxima":""},{"id":"M05-097","codigo":"97","modelo":"M05","categoria":"solo","nivel":"sequência","titulo":"Pausa entre reuniões","subtitulo":"Roteiro por tempo","comando":"Siga os códigos na ordem.","modo":"autonomo","ambiente":"cama ou sofá","pressao":2,"duracao":20,"poupa":true,"versao":"completa","sequencia":["85","86","87","88"],"passos":[{"ordem":1,"texto":"85 · Dois sentidos","seg":300,"icone":"carta"},{"ordem":2,"texto":"86 · Do ombro ao colo","seg":300,"icone":"carta"},{"ordem":3,"texto":"87 · Círculos no colo","seg":300,"icone":"carta"},{"ordem":4,"texto":"88 · Pausa do sorriso","seg":300,"icone":"carta"}],"avisos":["Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Separe as cartas na ordem da frente.","inicio":"85 · Dois sentidos","pista":"2/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Termine após 88 · Pausa do sorriso. Faça uma pausa."},"proxima":""},{"id":"M05-098","codigo":"98","modelo":"M05","categoria":"solo","nivel":"sequência","titulo":"Cuidado com os pés","subtitulo":"Roteiro por tempo","comando":"Siga os códigos na ordem.","modo":"autonomo","ambiente":"cama ou sofá","pressao":2,"duracao":15,"poupa":true,"versao":"completa","sequencia":["80","81","82","40","41"],"passos":[{"ordem":1,"texto":"80 · Pé sobre a toalha","seg":180,"icone":"carta"},{"ordem":2,"texto":"81 · Dedos em descanso","seg":180,"icone":"carta"},{"ordem":3,"texto":"82 · Calcanhar nas mãos","seg":180,"icone":"carta"},{"ordem":4,"texto":"40 · Depois dos sapatos","seg":180,"icone":"carta"},{"ordem":5,"texto":"41 · Sola em três partes","seg":180,"icone":"carta"}],"avisos":["Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Separe as cartas na ordem da frente.","inicio":"80 · Pé sobre a toalha","pista":"2/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Termine após 41 · Sola em três partes. Faça uma pausa."},"proxima":""},{"id":"M05-099","codigo":"99","modelo":"M05","categoria":"solo","nivel":"sequência","titulo":"Domingo sem pressa","subtitulo":"Roteiro por tempo","comando":"Siga os códigos na ordem.","modo":"autonomo","ambiente":"cama ou sofá","pressao":2,"duracao":45,"poupa":true,"versao":"completa","sequencia":["90","83","84","85","86","87","88","77","79"],"passos":[{"ordem":1,"texto":"90 · Toalha no colo","seg":300,"icone":"carta"},{"ordem":2,"texto":"83 · Uma mão aquece a outra","seg":300,"icone":"carta"},{"ordem":3,"texto":"84 · Pontas em pausa","seg":300,"icone":"carta"},{"ordem":4,"texto":"85 · Dois sentidos","seg":300,"icone":"carta"},{"ordem":5,"texto":"86 · Do ombro ao colo","seg":300,"icone":"carta"},{"ordem":6,"texto":"87 · Círculos no colo","seg":300,"icone":"carta"},{"ordem":7,"texto":"88 · Pausa do sorriso","seg":300,"icone":"carta"},{"ordem":8,"texto":"77 · Testa em leque","seg":300,"icone":"carta"},{"ordem":9,"texto":"79 · Pente de dedos","seg":300,"icone":"carta"}],"avisos":["Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Separe as cartas na ordem da frente.","inicio":"90 · Toalha no colo","pista":"2/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Termine após 79 · Pente de dedos. Faça uma pausa."},"proxima":""},{"id":"M05-100","codigo":"100","modelo":"M05","categoria":"dupla","nivel":"sequência","titulo":"Spa em casa","subtitulo":"Roteiro por tempo","comando":"Siga os códigos na ordem.","modo":"casal","ambiente":"cama","pressao":2,"duracao":45,"poupa":true,"versao":"completa","sequencia":["52","65","64","63","62","61","66","23","68","69","25","26","27","71","70"],"passos":[{"ordem":1,"texto":"52 · Sinal sem palavras","seg":180,"icone":"carta"},{"ordem":2,"texto":"65 · Pausa na curva","seg":180,"icone":"carta"},{"ordem":3,"texto":"64 · Manga de toque","seg":180,"icone":"carta"},{"ordem":4,"texto":"63 · Volta em meia-lua","seg":180,"icone":"carta"},{"ordem":5,"texto":"62 · Borda da palma","seg":180,"icone":"carta"},{"ordem":6,"texto":"61 · Trilha no dorso","seg":180,"icone":"carta"},{"ordem":7,"texto":"66 · Arcos paralelos","seg":180,"icone":"carta"},{"ordem":8,"texto":"23 · Círculos nas costas","seg":180,"icone":"carta"},{"ordem":9,"texto":"68 · Leque na cintura","seg":180,"icone":"carta"},{"ordem":10,"texto":"69 · Palmas alternadas","seg":180,"icone":"carta"},{"ordem":11,"texto":"25 · Coxa por cima","seg":180,"icone":"carta"},{"ordem":12,"texto":"26 · Lateral da coxa","seg":180,"icone":"carta"},{"ordem":13,"texto":"27 · Calcanhar acolhido","seg":180,"icone":"carta"},{"ordem":14,"texto":"71 · Laterais do pé","seg":180,"icone":"carta"},{"ordem":15,"texto":"70 · Base dos dedos","seg":180,"icone":"carta"}],"avisos":["Não pressione ossos nem coluna.","Pare se houver desconforto.","Conteúdo educativo de relaxamento."],"guia":{"preparo":"Lave as mãos. Separe as cartas na ordem da frente.","inicio":"“Posso começar assim?” 52 · Sinal sem palavras","pista":"2/5 no máximo, em ritmo lento. Não pressione ossos nem coluna.","encerramento":"Termine após 70 · Base dos dedos. Faça uma pausa."},"proxima":""}];
+const BY_CODE = Object.fromEntries(CARDS.map(c => [c.codigo, c]));
+
+const state = {
+  modo: "casal",
+  tempo: 15,
+  regiao: "todas",
+  poupa: false,
+  sound: true,
+  night: false,
+  roteiroFiltro: "todos",
+  cartaCat: "todas",
+  cartaQuery: ""
+};
+
+// Áudio suave via Web Audio API (zero arquivo externo)
+let audioCtx = null;
+function chime(type = "step") {
+  if (!state.sound) return;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const freqs = type === "end" ? [396, 528, 639] : (type === "card" ? [432, 540] : [528]);
+    freqs.forEach((f, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(f, now + idx * 0.14);
+      gain.gain.setValueAtTime(0.0001, now + idx * 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.14 + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.85);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now + idx * 0.14);
+      osc.stop(now + idx * 0.14 + 0.9);
+    });
+  } catch(e) {}
+}
+
+function formatMMSS(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+}
+
+function matchesRegion(card, reg) {
+  if (reg === "todas") return true;
+  if (reg === "ombros") return card.categoria === "ombros";
+  if (reg === "costas") return card.categoria === "costas" || card.categoria === "lombar";
+  if (reg === "pés") return card.categoria === "pés" || card.categoria === "pernas";
+  if (reg === "mãos") return card.categoria === "mãos" || card.categoria === "braços";
+  if (reg === "rosto") return card.categoria === "rosto" || card.categoria === "cabeça";
+  return card.categoria === reg;
+}
+
+function buildCustomSelection() {
+  let pool = CARDS.filter(c => c.modelo !== "M05");
+  if (state.modo !== "todos") {
+    const filtered = pool.filter(c => c.modo === state.modo);
+    if (filtered.length >= 2) pool = filtered;
+  }
+  let byReg = pool.filter(c => matchesRegion(c, state.regiao));
+  if (byReg.length === 0) byReg = pool;
+  if (state.poupa) {
+    const pOnly = byReg.filter(c => c.poupa);
+    if (pOnly.length >= 1) byReg = pOnly;
+  }
+  const targetSec = state.tempo * 60;
+  const chosen = [];
+  let acc = 0;
+  for (const c of byReg) {
+    const cSec = c.passos.reduce((s, p) => s + (p.seg || 60), 0) || (c.duracao * 60);
+    if (acc + cSec <= targetSec + 90 || chosen.length === 0) {
+      chosen.push(c);
+      acc += cSec;
+    }
+    if (acc >= targetSec - 30) break;
+  }
+  return { cards: chosen, totalMin: Math.max(1, Math.round(acc / 60)) };
+}
+
+function expandToSteps(cardList, titleLabel) {
+  const queue = [{
+    kind: "prep",
+    cardCode: "INÍCIO",
+    cardTitle: titleLabel || "Preparo da Sessão",
+    stepText: "Lave as mãos em água morna, espalhe creme/óleo nas palmas e combine o sinal de pausa.",
+    pista: "Apoie o celular em um canto visível. O próximo passo começa automaticamente.",
+    pressao: 1,
+    seg: 12
+  }];
+  const flatCards = [];
+  cardList.forEach(c => {
+    if (c.sequencia && c.sequencia.length) {
+      c.sequencia.forEach(code => {
+        if (BY_CODE[code]) flatCards.push(BY_CODE[code]);
+      });
+    } else {
+      flatCards.push(c);
+    }
+  });
+  flatCards.forEach(c => {
+    c.passos.forEach((p, idx) => {
+      queue.push({
+        kind: "step",
+        cardCode: `CARTA #${c.codigo} · ${c.categoria.toUpperCase()}`,
+        cardTitle: c.titulo,
+        stepText: `${idx + 1}. ${p.texto}`,
+        pista: (c.guia && c.guia.pista) ? c.guia.pista : `Pressão sugerida ${c.pressao}/5 · Ambiente: ${c.ambiente}`,
+        pressao: c.pressao,
+        seg: p.seg || 60
+      });
+    });
+  });
+  queue.push({
+    kind: "end",
+    cardCode: "ENCERRAMENTO",
+    cardTitle: "Respire e solte o corpo",
+    stepText: "Mantenha as mãos pousadas imóveis por 15 segundos e faça 3 respirações lentas juntos.",
+    pista: "Sessão concluída no padrão Casa Calma. Beba água e aproveite o descanso.",
+    pressao: 1,
+    seg: 20
+  });
+  return queue;
+}
+
+function renderPreviewPlan() {
+  const sel = buildCustomSelection();
+  const names = sel.cards.map(c => `#${c.codigo} ${c.titulo}`).join(" → ");
+  document.getElementById("previewPlan").innerHTML =
+    `<strong>Sequência sugerida (~${sel.totalMin} min · ${sel.cards.length} carta${sel.cards.length>1?'s':''}):</strong><br/>${names}`;
+}
+
+function renderRoteiros() {
+  const list = CARDS.filter(c => c.modelo === "M05").filter(c =>
+    state.roteiroFiltro === "todos" ? true : c.modo === state.roteiroFiltro
+  );
+  const el = document.getElementById("listRoteiros");
+  el.innerHTML = list.map(c => `
+    <article class="item-card">
+      <div>
+        <div class="item-head">
+          <span class="code-badge">ROTEIRO #${c.codigo}</span>
+          <span class="meta-tag">${c.modo === 'casal' ? 'Casal' : 'Solo'} · ${c.duracao} min</span>
+        </div>
+        <h3 class="item-title">${c.titulo}</h3>
+        <p class="item-sub">${c.sequencia.length} cartas encadeadas · ${c.ambiente}</p>
+      </div>
+      <div class="meta-row">
+        <span class="meta-pill">Pressão ${c.pressao}/5</span>
+        ${c.poupa ? '<span class="meta-pill">✋ Poupa polegares</span>' : ''}
+      </div>
+      <div class="item-actions">
+        <button class="btn-play" onclick="startCardByCode('${c.codigo}')">▶ Iniciar guiado</button>
+        <button class="btn-info" onclick="openCardModal('${c.codigo}')">Ver etapas</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function renderCartas() {
+  const q = state.cartaQuery.trim().toLowerCase();
+  const list = CARDS.filter(c => {
+    if (state.cartaCat !== "todas" && c.categoria !== state.cartaCat) return false;
+    if (!q) return true;
+    return c.codigo.includes(q) || c.titulo.toLowerCase().includes(q) ||
+           c.categoria.toLowerCase().includes(q) || c.subtitulo.toLowerCase().includes(q);
+  });
+  const el = document.getElementById("listCartas");
+  el.innerHTML = list.map(c => `
+    <article class="item-card">
+      <div>
+        <div class="item-head">
+          <span class="code-badge">#${c.codigo}</span>
+          <span class="meta-tag">${c.categoria} · ${c.duracao} min</span>
+        </div>
+        <h3 class="item-title">${c.titulo}</h3>
+        <p class="item-sub">${c.subtitulo}</p>
+      </div>
+      <div class="meta-row">
+        <span class="meta-pill">${c.modo === 'casal' ? 'Casal' : 'Solo'}</span>
+        <span class="meta-pill">Pressão ${c.pressao}/5</span>
+        ${c.poupa ? '<span class="meta-pill">✋ Poupa polegares</span>' : ''}
+      </div>
+      <div class="item-actions">
+        <button class="btn-play" onclick="startCardByCode('${c.codigo}')">▶ Mãos Livres</button>
+        <button class="btn-info" onclick="openCardModal('${c.codigo}')">Detalhes</button>
+      </div>
+    </article>
+  `).join("") || `<p style="color:var(--muted)">Nenhuma carta encontrada para essa busca.</p>`;
+}
+
+window.openCardModal = function(code) {
+  const c = BY_CODE[code];
+  if (!c) return;
+  const stepsHtml = c.passos.map(p => `
+    <div class="step-line">
+      <span class="step-num">${p.ordem}</span>
+      <div><strong>${formatMMSS(p.seg)}</strong> — ${p.texto}</div>
+    </div>
+  `).join("");
+  document.getElementById("cardModalBody").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <span class="code-badge">CARTA #${c.codigo} · ${c.categoria.toUpperCase()}</span>
+      <button class="icon-btn" onclick="closeCardModal()">✕ Fechar</button>
+    </div>
+    <h2 style="margin:0 0 4px;">${c.titulo}</h2>
+    <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px;">${c.subtitulo} · ${c.duracao} min · Pressão ${c.pressao}/5 · ${c.ambiente}</p>
+    ${stepsHtml}
+    <div class="safety-note">
+      <strong>Preparo:</strong> ${c.guia.preparo || ''}<br/>
+      <strong>Pista:</strong> ${c.guia.pista || ''}<br/>
+      <strong>Avisos:</strong> ${(c.avisos || []).join(" ")}
+    </div>
+    <button class="cta-main" style="margin-top:14px;" onclick="closeCardModal();startCardByCode('${c.codigo}')">▶ Iniciar esta carta em Mãos Livres</button>
+  `;
+  document.getElementById("cardModal").classList.add("open");
+};
+
+window.closeCardModal = function() {
+  document.getElementById("cardModal").classList.remove("open");
+};
+
+// Motor do Modo Sessão Mãos Livres
+let sessQueue = [];
+let sessIdx = 0;
+let sessLeft = 0;
+let sessPaused = false;
+let sessTimerId = null;
+let wakeLock = null;
+
+async function acquireWakeLock() {
+  const badge = document.getElementById("wakeBadge");
+  try {
+    if ("wakeLock" in navigator) {
+      wakeLock = await navigator.wakeLock.request("screen");
+      badge.textContent = "☀️ Tela acesa ativa";
+    } else {
+      badge.textContent = "☀️ Mantenha a tela acesa";
+    }
+  } catch(e) {
+    badge.textContent = "☀️ Modo Mãos Livres";
+  }
+}
+function releaseWakeLock() {
+  if (wakeLock) { try { wakeLock.release(); } catch(e){} wakeLock = null; }
+}
+
+function renderSessionStep() {
+  const item = sessQueue[sessIdx];
+  if (!item) return;
+  const next = sessQueue[sessIdx + 1];
+  const dots = [1,2,3,4,5].map(n => `<span class="p-dot ${n <= item.pressao ? 'on' : ''}"></span>`).join("");
+  document.getElementById("sessCounter").textContent = `Etapa ${sessIdx + 1} de ${sessQueue.length}`;
+  const remTotal = sessLeft + sessQueue.slice(sessIdx + 1).reduce((s, x) => s + x.seg, 0);
+  document.getElementById("sessTotalLeft").textContent = `Restam ${formatMMSS(remTotal)}`;
+  const pct = Math.round(((sessIdx) / Math.max(1, sessQueue.length - 1)) * 100);
+  document.getElementById("sessProgress").style.width = pct + "%";
+  document.getElementById("sessCardTag").textContent = item.cardCode;
+  document.getElementById("sessCardTitle").textContent = item.cardTitle;
+  document.getElementById("sessTimer").textContent = formatMMSS(sessLeft);
+  document.getElementById("sessPhase").textContent = item.kind === "prep" ? "PREPARO" : (item.kind === "end" ? "ENCERRAMENTO" : "EM ANDAMENTO");
+  document.getElementById("sessStepText").textContent = item.stepText;
+  document.getElementById("sessPista").innerHTML = `${item.pista} <span class="pressure-dots" title="Pressão ${item.pressao}/5">${dots}</span>`;
+  document.getElementById("sessNext").textContent = next ? `A seguir: ${next.cardTitle} — ${next.stepText.slice(0, 68)}` : "Última etapa da sessão";
+  document.getElementById("btnTogglePause").textContent = sessPaused ? "▶ Continuar" : "⏸ Pausar";
+}
+
+function tickSession() {
+  if (sessPaused) return;
+  sessLeft -= 1;
+  if (sessLeft <= 0) {
+    if (sessIdx < sessQueue.length - 1) {
+      const prevCode = sessQueue[sessIdx].cardCode;
+      sessIdx += 1;
+      sessLeft = sessQueue[sessIdx].seg;
+      chime(sessQueue[sessIdx].kind === "end" ? "end" : (sessQueue[sessIdx].cardCode !== prevCode ? "card" : "step"));
+      renderSessionStep();
+    } else {
+      clearInterval(sessTimerId);
+      chime("end");
+      const count = Number(localStorage.getItem("cc_sessions_done") || "0") + 1;
+      localStorage.setItem("cc_sessions_done", String(count));
+      updateStats();
+      document.getElementById("sessTimer").textContent = "✓";
+      document.getElementById("sessPhase").textContent = "CONCLUÍDA";
+      document.getElementById("sessProgress").style.width = "100%";
+      document.getElementById("btnTogglePause").textContent = "✓ Finalizar";
+      sessPaused = true;
+    }
+  } else {
+    renderSessionStep();
+  }
+}
+
+function startSession(cardsList, titleLabel) {
+  sessQueue = expandToSteps(cardsList, titleLabel);
+  sessIdx = 0;
+  sessLeft = sessQueue[0].seg;
+  sessPaused = false;
+  document.getElementById("sessionOverlay").classList.add("open");
+  acquireWakeLock();
+  chime("card");
+  renderSessionStep();
+  clearInterval(sessTimerId);
+  sessTimerId = setInterval(tickSession, 1000);
+}
+
+window.startCardByCode = function(code) {
+  const c = BY_CODE[code];
+  if (c) startSession([c], c.titulo);
+};
+
+function closeSession() {
+  clearInterval(sessTimerId);
+  releaseWakeLock();
+  document.getElementById("sessionOverlay").classList.remove("open");
+}
+
+function updateStats() {
+  const count = Number(localStorage.getItem("cc_sessions_done") || "0");
+  document.getElementById("statSessions").textContent = `✨ ${count} ${count === 1 ? 'sessão concluída' : 'sessões concluídas'}`;
+}
+
+function bindChips(containerId, stateKey, onChange) {
+  const el = document.getElementById(containerId);
+  el.querySelectorAll(".chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      el.querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const v = btn.dataset.val;
+      state[stateKey] = /^\d+$/.test(v) ? Number(v) : v;
+      onChange();
+    });
+  });
+}
+
+bindChips("chipsModo", "modo", renderPreviewPlan);
+bindChips("chipsTempo", "tempo", renderPreviewPlan);
+bindChips("chipsRegiao", "regiao", renderPreviewPlan);
+bindChips("filterRoteiroModo", "roteiroFiltro", renderRoteiros);
+bindChips("filterCartaCat", "cartaCat", renderCartas);
+
+document.getElementById("chkPoupa").addEventListener("change", e => {
+  state.poupa = e.target.checked;
+  renderPreviewPlan();
+});
+document.getElementById("searchCartas").addEventListener("input", e => {
+  state.cartaQuery = e.target.value;
+  renderCartas();
+});
+document.getElementById("btnStartCustom").addEventListener("click", () => {
+  const sel = buildCustomSelection();
+  startSession(sel.cards, `Sessão ${state.tempo} min · Casa Calma`);
+});
+document.getElementById("btnCloseSession").addEventListener("click", closeSession);
+document.getElementById("btnTogglePause").addEventListener("click", () => {
+  if (sessIdx === sessQueue.length - 1 && sessLeft <= 0) { closeSession(); return; }
+  sessPaused = !sessPaused;
+  renderSessionStep();
+});
+document.getElementById("btnNextStep").addEventListener("click", () => {
+  if (sessIdx < sessQueue.length - 1) {
+    sessIdx += 1; sessLeft = sessQueue[sessIdx].seg; chime("step"); renderSessionStep();
+  }
+});
+document.getElementById("btnPrevStep").addEventListener("click", () => {
+  if (sessIdx > 0) {
+    sessIdx -= 1; sessLeft = sessQueue[sessIdx].seg; renderSessionStep();
+  }
+});
+
+function syncSoundButtons() {
+  document.getElementById("btnSoundTop").textContent = state.sound ? "🔔 Som: On" : "🔕 Som: Off";
+  document.getElementById("btnSoundSess").textContent = state.sound ? "🔔 Sino On" : "🔕 Mudo";
+}
+document.getElementById("btnSoundTop").addEventListener("click", () => { state.sound = !state.sound; syncSoundButtons(); });
+document.getElementById("btnSoundSess").addEventListener("click", () => { state.sound = !state.sound; syncSoundButtons(); });
+document.getElementById("btnNight").addEventListener("click", () => {
+  state.night = !state.night;
+  document.body.classList.toggle("night", state.night);
+  document.getElementById("btnNight").textContent = state.night ? "☀️ Claro" : "🌙 Noite";
+});
+
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const tab = btn.dataset.tab;
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === btn));
+    ["montar", "roteiros", "cartas", "guia"].forEach(t => {
+      document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
+document.getElementById("cardModal").addEventListener("click", e => {
+  if (e.target.id === "cardModal") closeCardModal();
+});
+
+// Modo demo via querystring (?demo=session) para QA visual automatizado
+updateStats();
+renderPreviewPlan();
+renderRoteiros();
+renderCartas();
+if (location.search.includes("demo=session")) {
+  startCardByCode("45");
+} else if (location.search.includes("demo=roteiros")) {
+  document.querySelector('[data-tab="roteiros"]').click();
+}
+</script>
+</body>
+</html>
